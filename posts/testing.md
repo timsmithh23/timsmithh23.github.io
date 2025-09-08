@@ -1,4 +1,3 @@
----
 title: Mistakes I've Made
 layout: default
 nav_order: 3
