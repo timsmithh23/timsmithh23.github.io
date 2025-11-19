@@ -1,16 +1,17 @@
 ---
-title: Active Directory Homelab Setup
+title: "Active Directory Security Lab: Splunk Monitoring and Simulated Attacks"
 layout: post
-date: 2025-10-28
+date: 2025-11-18
 published: true
 categories: [homelab, active-directory, splunk]
+nav_order: 1
 ---
 
-# Active Directory Homelab Setup
+# Active Directory Security Lab: Splunk Monitoring and Simulated Attacks
 
-This homelab focuses on setting up an Active Directory environment integrated with Splunk for logging and monitoring, utilizing various operating systems to introduce me into the world of Cybersecurity. This also includes me setting up a simulation of a Kali Linux "attack" via RedTeam and Hydra to brute force into a test Windows 11 account.
+This homelab focuses on setting up an **Active Directory environment** integrated with **Splunk** for logging and monitoring, utilizing various operating systems to introduce me into the world of **Cybersecurity**. This also includes me setting up a simulation of a **Kali Linux "attack"** via RedTeam and **Hydra** to brute force into a test Windows 11 account.
 
-I'll be using Oracle VirtualBox on my personal Windows 11 machine to host and simulate this LAN because I had difficulties trying to do this on my Optiplex and Inspiron server.
+I'll be using **Oracle VirtualBox** on my personal Windows 11 machine to host and simulate this LAN because I had difficulties trying to do this on my Optiplex and Inspiron server.
 
 ## Table of Contents
 
@@ -31,20 +32,20 @@ I'll be using Oracle VirtualBox on my personal Windows 11 machine to host and si
 
 ## Setting up the VMs
 
-As a pre-note, I configured the VMs with the same amount of CPU cores and memory allocation. 4GB of RAM and 2 CPU cores, 50GB of space is good enough for this lab.
+As a pre-note, I configured the VMs with the same amount of **CPU cores** and **memory allocation**. **4GB of RAM** and **2 CPU cores**, **50GB of space** is good enough for this lab.
 
 ![VirtualBox VM Hardware Config]({{ '/assets/images/active-directory/vbox-config.png' | relative_url }})
 
 ## 1: Windows 2025 Server
-My first step is to configure the Windows 2025 Server. Microsoft offers a 90 day evaluation of Windows 2025 Server, so I spun up a VM with using the iso file.
+My first step is to configure the **Windows 2025 Server**. Microsoft offers a **90 day evaluation** of Windows 2025 Server, so I created a VM using the ISO file.
 
-After the OS finished installing, I statically set the IP address of the server:
+After the OS finished installing, I **statically set the IP address** of the server:
 
 ![Windows Server IP Config]({{ '/assets/images/active-directory/windows-server-ip-config.png' | relative_url }})
 
 Then we have to set up AD DS (Active Directory Domain Services) to actually create the **timserver.local** server.
 
-![AD DS Configuration Wizard]({{ '/assets/images/active-directory/ad-ds-config-wizard.png' | relative_url }})
+![AD DS Configuration Wizard]({{ '/assets/images/active-directory/ad-creating-timserver.png' | relative_url }})
 
 To install and configure Active Directory Domain Services (AD DS) on Windows Server 2025:
 
@@ -108,7 +109,7 @@ To monitor Windows events and forward them to our Splunk server, we need to inst
 
 ### Installing Sysmon for Enhanced Logging
 
-To get more detailed system activity monitoring, we'll install Sysmon on both the Windows Server and the Windows 11 target (after it's set up). Here's how to install it:
+**Sysmon (System Monitor)** provides detailed system activity monitoring and logging. We'll install it on both the Windows Server and the Windows 11 target (after it's set up). Here's how to install it:
 
 1. Download Sysmon:
    - Visit the [Microsoft Sysinternals website](https://docs.microsoft.com/en-us/sysinternals/downloads/sysmon)
@@ -144,7 +145,7 @@ Then, I created a new VM in VirtualBox, linked it to the ISO, configured its mem
 
 ![Windows 11 Config]({{ '/assets/images/active-directory/windows-11-config.png' | relative_url }})
 
-After installing Windows 11, configure a static IP address in the same subnet as the domain controller (e.g., 192.168.10.20/24, gateway 192.168.10.1, DNS 192.168.10.10 for the domain controller).
+After installing Windows 11, configure a **static IP address** in the same subnet as the domain controller (e.g., **192.168.10.20/24**, gateway **192.168.10.1**, DNS **192.168.10.10** for the domain controller).
 
 To join the Windows 11 target machine to the **timserver.local** domain:
 
@@ -167,22 +168,32 @@ Once joined, you can create user accounts in Active Directory Users and Computer
 ## 3: Kali Attack Machine
 For Kali Linux, I used their [convenient pre-built VirtualBox image](https://www.kali.org/get-kali/#kali-virtual-machines). After downloading the file, I simply imported the .vbox file directly into VirtualBox with the default settings. 
 
-Just a reminder, the default login for Kali is kali for both the username and password.
+Just a reminder, the **default login** for Kali is **kali** for both the username and password.
 
-Set a static IP for Kali in the same subnet, e.g., 192.168.10.30/24.
+Set a static IP for Kali in the same subnet, e.g., 192.168.10.250/24 with gateway 192.168.10.1 and DNS server 9.9.9.9:
+
+![Kali IP Configuration]({{ '/assets/images/active-directory/kali-linux-ip.png' | relative_url }})
+
+Soon, we'll configure [Hydra to brute force into the Windows 11](#5-attack-simulation) target machine from this Kali attack system.
 
 ## 4: Splunk Ubuntu Server
-Finally, I prepared the Ubuntu Server, which will host Splunk. I downloaded Ubuntu Server 24.04.3 LTS, as it's the latest version that will support updates for the next 5 years. I created a new VM, and allocated more RAM and disk space (specifically 8GB of ram and 100GB storage), knowing Splunk is a bit more resource-intensive.
+Finally, I prepared the **Ubuntu Server**, which will host Splunk. I downloaded **Ubuntu Server 24.04.3 LTS**, as it's the latest version that will support updates for the next 5 years. I created a new VM, and allocated more RAM and disk space (specifically **8GB of ram** and **100GB storage**), knowing Splunk is a bit more resource-intensive.
 
 ![Creating Splunk Server]({{ '/assets/images/active-directory/creating-splunk-server.png' | relative_url }})
 
 I went through the installation, set up a user account, and then performed a system update and upgrade once logged in.
 
+To access the Splunk installer file from the host machine, I mounted a shared folder using:
+```bash
+sudo mount -t vboxsf -o uid=1000,gid=1000 active-directory-project share
+```
+The purpose of mounting the shared folder was to make the Splunk installer file (which was downloaded on the host machine) accessible from within the Splunk virtual machine. This allows the user to easily transfer and install the Splunk software without needing to redownload it directly inside the virtual machine.
+
 ![Installing Splunk]({{ '/assets/images/active-directory/installing-splunk.png' | relative_url }})
 
 Next, I had to statically set the IP to 192.168.10.10/24, so I ran sudo nano /etc/netplan/50-cloud-init.yaml , which stores the network configuration. For DNS, I'll be using Quad9 again, which is 9.9.9.9
 
-![Splunk Netplan Configuration]({{ '/assets/images/active-directory/splunk-netplan-config.png' | relative_url }})
+![Splunk Netplan Configuration]({{ '/assets/images/active-directory/splunk-server-configuration.png' | relative_url }})
 
 Now, to install Splunk on the Ubuntu Server:
 
@@ -241,18 +252,104 @@ On Kali:
    ```bash
    hydra -l bross -P ~/Desktop/ad-project/passwords.txt -t 2 -f rdp://192.168.10.100:3389 -V | tee ~/Desktop/ad-project/hydra-run.log
    ```
-
-![Hydra Brute Force Attack]({{ '/assets/images/active-directory/hydra-rdp-success.png' | relative_url }})
-
 4. Once the password is found, RDP into the target PC:
    ```bash
    xfreerdp /v:192.168.10.100 /u:bross /p:abc123!
    ```
 
+![Hydra Brute Force Attack]({{ '/assets/images/active-directory/hydra-rdp-success.jpg' | relative_url }})
+
+5. Success!  We can see the successful login in the screenshot above.
+ Now let's see if we can find some of the attack activity in Splunk.
+
+ In Splunk, search for the relevant Windows Security Event logs (EventCode=4625 for failed logins, EventCode=4624 for successful logins) to detect the brute force activity and the successful login.
+ 
+ index=wineventlog sourcetype="WinEventLog:Security" (EventCode=4625 OR EventCode=4624) TargetUserName=bross
+ 
+
+
 Monitor the attempts in Splunk logs.
 
 This simulates a Red Team attack.
 
+## 6: Atomic Red Team (Optional Advanced Testing)
+
+Although this is something optional and something that has a lot more in-depth concepts to learn, I wanted to try Atomic Red Team to simulate more sophisticated attack techniques and test our detection capabilities in Splunk.
+
+Atomic Red Team, simply put, is a library of tests mapped to the MITRE ATT&CK framework that allows security teams to test their defenses against known adversary techniques. It provides small and highly portable detection tests based on MITRE's ATT&CK.
+
+**Note to everyone (any myself)**: Always run these tests in a controlled lab environment only. These are actual attack techniques and should never be run on production systems.
+
+### Installing Atomic Red Team
+
+On the Windows 11 target machine:
+
+1. Open PowerShell as Administrator
+
+2. Install the Invoke-AtomicRedTeam PowerShell module:
+   ```powershell
+   IEX (IWR 'https://raw.githubusercontent.com/redcanaryco/invoke-atomicredteam/master/install-atomicredteam.ps1' -UseBasicParsing);
+   Install-AtomicRedTeam -getAtomics
+   ```
+
+3. Import the module:
+   ```powershell
+   Import-Module "C:\AtomicRedTeam\invoke-atomicredteam\Invoke-AtomicRedTeam.psd1" -Force
+   ```
+
+![Atomic Red Team Installation]({{ '/assets/images/active-directory/atomic-red-team-install.png' | relative_url }})
+
+### Running Atomic Tests
+
+Here are some example tests we can run to generate detection events. For a complete list of all available techniques and their descriptions, visit the [MITRE ATT&CK framework website](https://attack.mitre.org/techniques/enterprise/).
+
+1. **T1003.001 - LSASS Memory Dump**:
+   ```powershell
+   Invoke-AtomicTest T1003.001
+   ```
+
+2. **T1136.001 - Create Account: Local Account**:
+   ```powershell
+   Invoke-AtomicTest T1136.001
+   ```
+
+![Atomic Red Team T1136.001 Execution]({{ '/assets/images/active-directory/atomic-t1136-001.png' | relative_url }})
+
+3. **T1082 - System Information Discovery**:
+   ```powershell
+   Invoke-AtomicTest T1082
+   ```
+
+These tests will generate telemetry that can be monitored in Splunk, allowing us to validate our detection rules and understand what malicious activity looks like in our logs.
+
 ## Conclusion
 
-This homelab setup provides a foundation for learning Active Directory management, logging with Splunk, and basic cybersecurity simulations.
+This homelab setup provided me a good foundation for learning Active Directory management (which I used at my IT Support job already), setting up and logging with Splunk, and basic cybersecurity simulation with A.R.T (Atomic Red Team).
+
+## Upcoming: Network Automation with Ansible
+
+In my next blog post, I'll be exploring **network automation** using **Ansible** to streamline network device configuration and management. This upcoming project will cover:
+
+### What I'll Be Building:
+- **Automated network device provisioning** using Ansible playbooks
+- **Configuration management** for switches, routers, and firewalls
+- **Network inventory management** and dynamic device discovery
+- **Automated backup and restore** of network configurations
+- **Compliance checking** and configuration drift detection
+
+### Technologies I'll Be Using:
+- **Ansible Core** with network-specific modules
+- **YAML playbooks** for infrastructure as code
+- **Jinja2 templating** for dynamic configuration generation
+- **Git version control** for playbook management
+- **Network devices** (Cisco, pfSense, or GNS3 simulated environment)
+
+### Key Learning Objectives:
+- Understanding **Infrastructure as Code (IaC)** principles
+- Implementing **network automation workflows**
+- **Version controlling network configurations**
+- **Reducing manual errors** and improving consistency
+- **Scaling network operations** efficiently
+
+This project will demonstrate how modern DevOps practices can be applied to network operations, making network management more efficient, reliable, and scalable. Stay tuned for the detailed walkthrough!
+
