@@ -10,8 +10,9 @@ Hi, I'm an IT student passionate about networking, security, and building labs. 
 
 
 ## Current Update: ##
+**(Updated 9/10/2026)**
 
-I’m planning to take the CCNA in April 2026. Because of that, I’m putting my homelabs on hold for now while I focus on studying, schoolwork, and a new capstone project. I’ll be documenting my progress over the next two semesters as my group and I design and build it. I think it’ll cover a lot of the areas I’m interested in, like network automation, security, load-balancing, local AI LLMs, open source system designs, and solving real problems as a team.
+I got my CCNA back in April, which freed me up to put more focus into my capstone work. My old homelab has since evolved into my LoNSeMonSy capstone project, which my teammates Logan and Avery are working on with me. I'm currently focused on two concurrent capstone projects alongside the rest of my coursework, and this is the final semester for both. I’ll be documenting my progress as my group and I design and build it. I think it’ll cover a lot of the areas I’m interested in, like security, load-balancing, local AI LLMs, and open source system designs.
 
 ---
 
