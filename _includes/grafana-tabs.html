@@ -1,0 +1,21 @@
+{% assign g = '/assets/media/grafana/' | relative_url %}
+{% assign tabs = "alarms:Alarms,security-overview:Security Overview,devices:Devices,system-health:System Health,vulnerabilities:Vulnerabilities,audit:Audit,backups:Backups,updates:Updates" | split: "," %}
+<div class="deck gtabs" data-deck>
+  <div class="tabs" role="tablist" aria-label="Grafana pages">
+    {% for t in tabs %}{% assign parts = t | split: ":" %}
+    <button type="button" role="tab" data-tab="{{ forloop.index0 }}"{% if forloop.first %} aria-selected="true"{% endif %}>{{ parts[1] }}</button>
+    {% endfor %}
+  </div>
+  <div class="deck-stage">
+    {% for t in tabs %}{% assign parts = t | split: ":" %}
+    <div class="deck-slide{% if forloop.first %} on{% endif %}">
+      <img src="{{ g }}{{ forloop.index }}-{{ parts[0] }}.jpg" alt="Grafana {{ parts[1] }} page" {% unless forloop.first %}loading="lazy" {% endunless %}width="1600" height="900" data-no-lightbox="true">
+    </div>
+    {% endfor %}
+  </div>
+  <div class="deck-bar">
+    <button type="button" class="deck-btn" data-prev aria-label="Previous page">&larr;</button>
+    <span class="deck-count"><b data-count>1</b> / {{ tabs.size }}</span>
+    <button type="button" class="deck-btn" data-next aria-label="Next page">&rarr;</button>
+  </div>
+</div>

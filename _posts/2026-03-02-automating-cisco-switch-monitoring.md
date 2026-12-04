@@ -22,7 +22,7 @@ nav_exclude: true
 
 ## Overview
 
-I wanted to get some hands-on experience with network automation before diving into tools like Ansible and Terraform for my capstone project, [LoNSeMonSy]({{ '/capstone-project.html' | relative_url }}). Instead of jumping straight into playbooks, I figured it'd be worth understanding what's actually happening at the SSH level first. This project uses Python and Netmiko to connect to my Cisco switch and pull basic interface status data.
+I wanted to get some hands-on experience with network automation before diving into tools like Ansible and Terraform for my capstone project, [LoNSeMonSy]({{ '/capstone-project.html' | relative_url }}) (which I never ended up getting to). Instead of jumping straight into playbooks, I figured it'd be worth understanding what's actually happening at the SSH level first. This project uses Python and Netmiko to connect to my Cisco switch and pull basic interface status data.
 
 ## Setup
 

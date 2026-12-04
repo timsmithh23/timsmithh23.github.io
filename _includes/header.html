@@ -1,10 +1,7 @@
-<header class="w top">
-  <a class="me" href="{{ '/' | relative_url }}">Tim Smith</a>
-  <nav aria-label="Main">
-    {% assign u = page.url %}
-    <a href="{{ '/capstone-project.html' | relative_url }}"{% if u contains '/capstone-project' %} aria-current="page"{% endif %}>LoNSeMonSy</a>
-    <a href="{{ '/homelab-overview.html' | relative_url }}"{% if u contains '/homelab-overview' or u contains '/proxmox-homelab' %} aria-current="page"{% endif %}>Homelab</a>
-    <a href="{{ '/security-labs.html' | relative_url }}"{% if u contains '/security-labs' or u contains '/posts/' %} aria-current="page"{% endif %}>Labs</a>
+<header class="top">
+  <a class="me" href="{{ '/' | relative_url }}"><img src="{{ '/assets/icons/favicon-32x32.png' | relative_url }}" alt="" width="22" height="22">Tim Smith</a>
+  <div class="top-right">
     <a href="{{ site.resume | relative_url }}" target="_blank" rel="noopener">Resume</a>
-  </nav>
+    <button class="theme-btn" type="button" aria-label="Switch between light and dark mode"><span class="theme-word">Dark</span></button>
+  </div>
 </header>
