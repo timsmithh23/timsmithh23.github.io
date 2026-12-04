@@ -4,6 +4,7 @@ parent: Capstone Projects
 layout: default
 nav_order: 1
 has_children: true
+try_url: /capstone-project/try-it.html
 description: LoNSeMonSy, a local network security monitoring system.
 ---
 
@@ -30,15 +31,9 @@ LoNSeMonSy turns one Ubuntu computer into a security monitor for a small network
 - **Local AI** explains each serious alarm: what happened, how serious it is, and what to do.
 - **Backups** run every night on the server, with an optional copy in the cloud.
 
-## Try it
+## Grafana
 
-This is a copy of our Grafana screen with made-up data. Click through the pages, hit **Run lsmsy test** to set off a test alarm, and **Reset** to start over.
-
-{% include lonsemonsy-sim.html %}
-
-## The real thing
-
-These are the real pages from our own server.
+These are the real pages from our own server. Want to click around yourself? Hit **Try me**.
 
 {% include grafana-tabs.html %}
 
