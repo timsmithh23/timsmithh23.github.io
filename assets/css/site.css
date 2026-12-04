@@ -69,6 +69,9 @@ img, video { max-width: 100%; height: auto; }
 .tree a { display: block; padding: 4px 8px; border-radius: 5px; color: var(--ink); text-decoration: none; line-height: 1.35; }
 .tree ul a { color: var(--muted); }
 .tree a:hover { background: var(--line); color: var(--ink); }
+.tree a.star { color: var(--blue); font-weight: 700; background: var(--blue-soft, rgba(47,111,214,.10)); margin: 4px 0; }
+.tree a.star:hover { color: var(--blue); }
+:root[data-theme="dark"] .tree a.star { background: rgba(126,163,255,.14); }
 .tree a[aria-current="page"] { background: var(--surface); color: var(--blue); font-weight: 600; box-shadow: inset 2px 0 0 var(--blue); }
 
 .main-col { min-width: 0; padding: 34px 56px 0; display: flex; flex-direction: column; }

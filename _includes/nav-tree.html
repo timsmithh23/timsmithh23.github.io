@@ -4,7 +4,7 @@
   <li><a href="{{ '/' | relative_url }}"{% if page.url == "/" %} aria-current="page"{% endif %}>Home</a></li>
   {% for t in top %}
   <li>
-    <a href="{{ t.url | relative_url }}"{% if page.url == t.url %} aria-current="page"{% endif %}>{{ t.title }}</a>
+    <a href="{{ t.url | relative_url }}"{% if t.title == "Capstone Project" %} class="star"{% endif %}{% if page.url == t.url %} aria-current="page"{% endif %}>{{ t.title }}</a>
     {% assign kids = nav | where: "parent", t.title | where_exp: "p", "p.grand_parent == nil" %}
     {% if kids.size > 0 %}
     <ul>
