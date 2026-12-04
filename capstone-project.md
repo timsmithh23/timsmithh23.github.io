@@ -6,11 +6,11 @@ has_children: true
 description: LoNSeMonSy, a local network security monitoring system.
 ---
 
-<img src="{{ '/assets/images/capstone/LoNSeMonSy Logo.png' | relative_url }}" alt="LoNSeMonSy Logo" data-no-lightbox="true" style="width: 220px; height: auto; display: block; margin: 0 0 1.5rem; border: 1px solid #000;" />
+<p class="wordmark-plate"><img src="{{ '/assets/images/capstone/lonsemonsy-wordmark.png' | relative_url }}" alt="LoNSeMonSy: Local Network Security Monitoring System" data-no-lightbox="true" width="395" height="95"></p>
 
 # Capstone Project: LoNSeMonSy
 
-LoNSeMonSy (Local Network Security Monitoring System) is the capstone my teammates Avery, Logan and I built over two semesters of Software Engineering (CPSC 354 and 355).
+So LoNSeMonSy (Local Network Security Monitoring System) is the capstone my teammates Avery, Logan and I built over two semesters of Software Engineering, CPSC 354 and 355.
 
 ## Project Progress
 
@@ -23,22 +23,22 @@ LoNSeMonSy (Local Network Security Monitoring System) is the capstone my teammat
 
 ## What it does
 
-LoNSeMonSy turns one Ubuntu server into a security monitor for a small network. One script installs and sets up everything:
+Basically, LoNSeMonSy turns one computer running Ubuntu into a security monitor for a small network. The customer runs one command, answers a few questions, and the script runs through 10 steps on its own. When it's done, it shows their logins and sends a test alarm, so they know it works on day one.
 
-- **Wazuh** watches the computers, and blocks an IP for 10 minutes when it keeps failing to log in
-- **Suricata** catches port scans
-- **NetAlertX** finds new devices on the network
-- **Grafana** is the main screen: alarms, devices, vulnerabilities, audit and system health, with email alarms
-- **AI alarm explainer**: a small model running on the local network writes a plain-English note for each serious alarm
-- Nightly backups, an update check, and remote access over Tailscale
+- **Wazuh** is the part that actually catches attacks. If someone keeps guessing passwords, the firewall blocks that address for 10 minutes.
+- **Suricata** catches port scans. A port scan is basically somebody checking which doors on your network are open.
+- **NetAlertX** spots new devices on the network.
+- **Grafana** is the main screen. It shows the alarms and emails them out.
+- **Local AI** breaks down each serious alarm: what happened, how serious it is, and what to do.
+- Local backups are on by default. Cloud backups are optional, but we recommend them, because you don't want all your eggs in one basket.
 
 ## Get it
 
-The code is on GitHub: [LoNSeMonSy/Main]({{ site.lonsemonsy_repo }}). To install on Ubuntu 22.04 or 24.04:
+The code is on our GitHub page: [LoNSeMonSy/Main]({{ site.lonsemonsy_repo }}). The whole install comes down to one command, on Ubuntu 22.04 or 24.04:
 
 ```bash
 git clone https://github.com/LoNSeMonSy/Main.git lonsemonsy && cd lonsemonsy
 sudo ./setup/setup.sh
 ```
 
-The pages below are from earlier in the project: the pitch I gave the class and how our team reached the lab remotely.
+The pages below are from earlier in the project: the pitch I gave the class, and how our team got into the lab remotely.

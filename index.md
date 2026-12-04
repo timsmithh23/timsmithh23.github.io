@@ -8,7 +8,7 @@ nav_order: 1
   <div class="hero-text">
     <p class="kicker">IT student &middot; CCNA</p>
     <h1>Tim Smith</h1>
-    <p class="lede">I'm an IT student into networking, security, and building labs. This is where I write down what I build and what I learned doing it.</p>
+    <p class="lede">So I'm an IT student, and I'm mostly into networking and security. Basically, this is where I write up the labs I build and what I learned from them.</p>
     <p class="actions">
       <a class="btn btn-main" href="{{ site.resume | relative_url }}" target="_blank" rel="noopener">Resume (PDF)</a>
       <a class="btn" href="{{ site.linkedin }}">LinkedIn</a>
@@ -25,17 +25,17 @@ nav_order: 1
 </section>
 
 <section class="wrap update">
-  <p><span class="tag">Update &middot; Dec 2026</span> LoNSeMonSy is finished. Avery, Logan and I showed it at CPSC 355 Demo Day on December 2. Version 1.0.0 is on GitHub, and it installs on an Ubuntu server with one command.</p>
+  <p><span class="tag">Update &middot; Dec 2026</span> So LoNSeMonSy is done. Avery, Logan and I presented it at CPSC 355 Demo Day on December 2. Version 1.0.0 is up on our GitHub page, and the whole install comes down to one command.</p>
 </section>
 
 <section class="wrap block" id="lonsemonsy">
   <h2 class="label-head">Capstone</h2>
   <div class="feature">
-    <img class="feature-logo" src="{{ '/assets/images/capstone/LoNSeMonSy Logo.png' | relative_url }}" alt="LoNSeMonSy logo" data-no-lightbox="true" width="1024" height="1024">
+    <img class="feature-logo" src="{{ '/assets/images/capstone/lonsemonsy-shield.png' | relative_url }}" alt="LoNSeMonSy shield logo" data-no-lightbox="true" width="214" height="181">
     <div class="feature-body">
-      <h3>LoNSeMonSy</h3>
-      <p class="sub">Local Network Security Monitoring System</p>
-      <p>Security monitoring for small networks, like a small office with no IT person. One script sets up an Ubuntu server that watches the network. Wazuh watches the computers and blocks IPs that keep failing to log in. Suricata catches port scans, NetAlertX spots new devices, and Grafana shows the alarms and emails them out. A small AI model running on the same network writes a plain-English note for each serious alarm.</p>
+      <h3 class="wordmark"><img src="{{ '/assets/images/capstone/lonsemonsy-wordmark.png' | relative_url }}" alt="LoNSeMonSy: Local Network Security Monitoring System" data-no-lightbox="true" width="395" height="95"></h3>
+      <p>LoNSeMonSy is security monitoring for small networks, like a small office that doesn't have an IT person. The customer only needs a router and a computer running Ubuntu, which is a free operating system. They run one command, answer a few questions, and the script does the rest.</p>
+      <p>Wazuh is the part that actually catches attacks. If someone keeps guessing passwords, the firewall blocks them for 10 minutes. Suricata catches port scans, which is basically somebody checking which doors on your network are open. NetAlertX spots new devices, and Grafana shows the alarms and emails them out. Then our local AI breaks down each serious alarm: what happened, how serious it is, and what to do.</p>
       <div class="meter" role="img" aria-label="Progress {{ site.data.progress.value }} percent">
         <div class="meter-row"><span>Progress</span><span>{{ site.data.progress.value }}%</span></div>
         <div class="meter-bar"><span style="width: {{ site.data.progress.value }}%"></span></div>
@@ -87,12 +87,12 @@ sudo ./setup/setup.sh</code></pre>
   </div>
   <div>
     <h2 class="label-head" id="resume">Resume</h2>
-    <p>My 2026 resume as a PDF.</p>
+    <p>Here's my 2026 resume as a PDF.</p>
     <p class="actions">
       <a class="btn btn-main" href="{{ site.resume | relative_url }}" target="_blank" rel="noopener">Open resume</a>
       <a class="btn" href="{{ site.resume | relative_url }}" download>Download</a>
     </p>
     <h2 class="label-head" id="contact">Contact</h2>
-    <p>The best way to reach me is a message on <a href="{{ site.linkedin }}">LinkedIn</a>. My code is on <a href="{{ site.github }}">GitHub</a>.</p>
+    <p>The easiest way to reach me is a message on <a href="{{ site.linkedin }}">LinkedIn</a>. My code is on <a href="{{ site.github }}">GitHub</a>.</p>
   </div>
 </section>
