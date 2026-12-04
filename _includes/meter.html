@@ -1,0 +1,5 @@
+<div class="meter" role="img" aria-label="Progress {{ include.value }} percent">
+  <div class="meter-row"><span>Progress</span><span>{{ include.value }}%</span></div>
+  <div class="meter-bar"><span style="width: {{ include.value }}%"></span></div>
+  <p class="meter-note">{{ include.status }}</p>
+</div>

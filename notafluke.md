@@ -13,6 +13,8 @@ description: NotAFluke, a network tester on a Raspberry Pi with a touch screen.
 
 NotAFluke is my other capstone, with Chris, Matt and Zach. It's a network tester like a Fluke, but it runs on a Raspberry Pi with a 7" touch screen. You plug it into an Ethernet drop and it tells you what's on the other end and how good the connection is.
 
+{% include meter.html value=100 status="All done! We presented it at Demo Day at our poster session." %}
+
 ## What it checks
 
 - **Switch**: the switch name, port, VLAN, voice VLAN and PoE, from CDP or LLDP. On a router or a plain switch it says "No managed switch".

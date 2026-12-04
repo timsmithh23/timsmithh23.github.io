@@ -52,8 +52,11 @@ Grafana is the main screen. **The box below is a simulation of our real Grafana,
 
 My other capstone. It's a network tester like a Fluke, but it runs on a Raspberry Pi with a 7" touch screen. Plug it into a drop and it shows the switch, port, VLAN and PoE, then tests DNS, ping and speed.
 
+{% include meter.html value=100 status="All done! We presented it at Demo Day at our poster session." %}
+
 <p class="actions">
-  <a class="btn main" href="{{ '/notafluke.html' | relative_url }}">Try the simulator</a>
+  <a class="btn main" href="{{ '/notafluke/try-it.html' | relative_url }}">Try the simulator</a>
+  <a class="btn" href="{{ '/notafluke.html' | relative_url }}">More about NotAFluke</a>
   <a class="btn" href="https://github.com/chrisf2020/Not-A-Fluke">Code on GitHub</a>
 </p>
 
