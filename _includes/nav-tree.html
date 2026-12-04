@@ -3,25 +3,35 @@
 <ul class="tree">
   <li><a href="{{ '/' | relative_url }}"{% if page.url == "/" %} aria-current="page"{% endif %}>Home</a></li>
   {% for t in top %}
+  {% assign kids = nav | where: "parent", t.title | where_exp: "p", "p.grand_parent == nil" %}
+  {% capture tlink %}<a href="{{ t.url | relative_url }}"{% if t.title == "Capstone Projects" %} class="star"{% endif %}{% if page.url == t.url %} aria-current="page"{% endif %}>{{ t.title }}</a>{% endcapture %}
   <li>
-    <a href="{{ t.url | relative_url }}"{% if t.title == "Capstone Project" %} class="star"{% endif %}{% if page.url == t.url %} aria-current="page"{% endif %}>{{ t.title }}</a>
-    {% assign kids = nav | where: "parent", t.title | where_exp: "p", "p.grand_parent == nil" %}
     {% if kids.size > 0 %}
-    <ul>
-      {% for k in kids %}
-      <li>
-        <a href="{{ k.url | relative_url }}"{% if page.url == k.url %} aria-current="page"{% endif %}>{{ k.title }}</a>
+    <details{% if page.url == t.url or page.parent == t.title or page.grand_parent == t.title %} open{% endif %}>
+      <summary>{{ tlink }}</summary>
+      <ul>
+        {% for k in kids %}
         {% assign gkids = nav | where: "parent", k.title | where: "grand_parent", t.title %}
-        {% if gkids.size > 0 %}
-        <ul>
-          {% for g in gkids %}
-          <li><a href="{{ g.url | relative_url }}"{% if page.url == g.url %} aria-current="page"{% endif %}>{{ g.title }}</a></li>
-          {% endfor %}
-        </ul>
-        {% endif %}
-      </li>
-      {% endfor %}
-    </ul>
+        {% capture klink %}<a href="{{ k.url | relative_url }}"{% if page.url == k.url %} aria-current="page"{% endif %}>{{ k.title }}</a>{% endcapture %}
+        <li>
+          {% if gkids.size > 0 %}
+          <details{% if page.url == k.url %} open{% elsif page.parent == k.title and page.grand_parent == t.title %} open{% endif %}>
+            <summary>{{ klink }}</summary>
+            <ul>
+              {% for g in gkids %}
+              <li><a href="{{ g.url | relative_url }}"{% if page.url == g.url %} aria-current="page"{% endif %}>{{ g.title }}</a></li>
+              {% endfor %}
+            </ul>
+          </details>
+          {% else %}
+          {{ klink }}
+          {% endif %}
+        </li>
+        {% endfor %}
+      </ul>
+    </details>
+    {% else %}
+    {{ tlink }}
     {% endif %}
   </li>
   {% endfor %}
