@@ -33,7 +33,7 @@ LoNSeMonSy turns one Ubuntu computer into a security monitor for a small network
 
 ## Grafana
 
-These are the real pages from our own server. Want to click around yourself? Hit **Try me**.
+These are the real pages from our own server. Want to click around yourself? Hit **Try it** at the top of the page.
 
 {% include grafana-tabs.html %}
 
