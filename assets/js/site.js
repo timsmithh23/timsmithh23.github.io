@@ -10,7 +10,7 @@
     var root = document.documentElement;
     var btn = document.querySelector('.theme-btn');
     var word = document.querySelector('.theme-word');
-    function label() { if (word) word.textContent = root.getAttribute('data-theme') === 'dark' ? 'Light' : 'Dark'; }
+    function label() { if (word) word.textContent = root.getAttribute('data-theme') === 'dark' ? '\u2600\uFE0F Light' : '\uD83C\uDF19 Dark'; }
     label();
     if (btn) btn.addEventListener('click', function () {
       var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
