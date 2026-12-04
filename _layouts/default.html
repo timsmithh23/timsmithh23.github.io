@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+{% include head.html %}
+</head>
+<body>
+{% include gtm_noscript.html %}
+{% include header.html %}
+<div class="wrap page">
+  <aside class="side">
+    <details class="side-box" open>
+      <summary>Pages</summary>
+      {% include nav-tree.html %}
+    </details>
+  </aside>
+  <main class="doc" id="main">
+    <p class="crumbs">
+      <a href="{{ '/' | relative_url }}">~</a>
+      {% if page.grand_parent %}<span>/</span>{{ page.grand_parent }}{% endif %}
+      {% if page.parent %}<span>/</span>{{ page.parent }}{% endif %}
+      <span>/</span>{{ page.title }}
+      {% if page.collection == "posts" %}<span class="crumb-date">{{ page.date | date: "%b %-d, %Y" }}</span>{% endif %}
+    </p>
+    <article class="prose">
+      {{ content }}
+    </article>
+    {% if page.has_children %}
+    {% assign kids = site.html_pages | where: "parent", page.title | where_exp: "p", "p.nav_exclude != true" | sort: "nav_order", "last" %}
+    {% if page.parent %}{% assign kids = kids | where: "grand_parent", page.parent %}{% else %}{% assign kids = kids | where_exp: "p", "p.grand_parent == nil" %}{% endif %}
+    {% if kids.size > 0 %}
+    <section class="kids">
+      <h2 class="label-head">In this section</h2>
+      <ul class="kid-list">
+        {% for k in kids %}
+        <li><a href="{{ k.url | relative_url }}"><span>{{ k.title }}</span>{% if k.description %}<small>{{ k.description }}</small>{% endif %}</a></li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% endif %}
+    {% endif %}
+  </main>
+</div>
+{% include footer.html %}
+</body>
+</html>

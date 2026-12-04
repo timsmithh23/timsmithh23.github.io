@@ -1,0 +1,30 @@
+<footer class="foot">
+  <div class="wrap foot-in">
+    <span>&copy; {{ 'now' | date: "%Y" }} Tim Smith</span>
+    <span class="foot-links">
+      <a href="{{ site.linkedin }}">LinkedIn</a>
+      <a href="{{ site.github }}">GitHub</a>
+      <a href="https://github.com/timsmithh23/timsmithh23.github.io">Site source</a>
+    </span>
+  </div>
+</footer>
+<script>
+  (function () {
+    var root = document.documentElement;
+    var btn = document.querySelector('.theme-btn');
+    var word = document.querySelector('.theme-word');
+    function current() {
+      var t = root.getAttribute('data-theme');
+      if (t) return t;
+      return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+    function label() { word.textContent = current() === 'dark' ? 'light' : 'dark'; }
+    label();
+    btn.addEventListener('click', function () {
+      var next = current() === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('theme', next); } catch (e) {}
+      label();
+    });
+  })();
+</script>
