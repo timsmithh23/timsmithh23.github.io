@@ -1,6 +1,7 @@
 {% assign nav = site.html_pages | where_exp: "p", "p.title" | where_exp: "p", "p.nav_exclude != true" | where_exp: "p", "p.url != '/'" | sort: "nav_order", "last" %}
 {% assign top = nav | where_exp: "p", "p.parent == nil" %}
 <ul class="tree">
+  <li><a href="{{ '/' | relative_url }}"{% if page.url == "/" %} aria-current="page"{% endif %}>Home</a></li>
   {% for t in top %}
   <li>
     <a href="{{ t.url | relative_url }}"{% if page.url == t.url %} aria-current="page"{% endif %}>{{ t.title }}</a>

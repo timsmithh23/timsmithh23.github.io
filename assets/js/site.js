@@ -6,6 +6,23 @@
   }
 
   ready(function () {
+    // light / dark toggle
+    var root = document.documentElement;
+    var btn = document.querySelector('.theme-btn');
+    var word = document.querySelector('.theme-word');
+    function label() { if (word) word.textContent = root.getAttribute('data-theme') === 'dark' ? 'Light' : 'Dark'; }
+    label();
+    if (btn) btn.addEventListener('click', function () {
+      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('theme', next); } catch (e) {}
+      label();
+    });
+
+    // menu starts closed on phones
+    var box = document.querySelector('.side-box');
+    if (box && window.matchMedia('(max-width: 900px)').matches) box.removeAttribute('open');
+
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     var clips = document.querySelectorAll('video[data-autoplay]');
@@ -24,6 +41,7 @@
     document.querySelectorAll('[data-deck]').forEach(function (deck) {
       var slides = deck.querySelectorAll('.deck-slide');
       var count = deck.querySelector('[data-count]');
+      var tabs = Array.prototype.slice.call(deck.querySelectorAll('[data-tab]'));
       var i = 0;
       function show(n) {
         var old = slides[i].querySelector('video');
@@ -32,12 +50,14 @@
         i = (n + slides.length) % slides.length;
         slides[i].classList.add('on');
         count.textContent = i + 1;
+        tabs.forEach(function (t, k) { t.setAttribute('aria-selected', k === i ? 'true' : 'false'); });
         var v = slides[i].querySelector('video');
         if (v) { if (reduce) v.controls = true; else v.play().catch(function () {}); }
       }
       deck.querySelector('[data-prev]').addEventListener('click', function () { show(i - 1); });
       deck.querySelector('[data-next]').addEventListener('click', function () { show(i + 1); });
       deck.querySelector('.deck-stage').addEventListener('click', function () { show(i + 1); });
+      tabs.forEach(function (t, k) { t.addEventListener('click', function () { show(k); }); });
       deck.tabIndex = 0;
       deck.addEventListener('keydown', function (e) {
         if (e.key === 'ArrowRight') { show(i + 1); e.preventDefault(); }
