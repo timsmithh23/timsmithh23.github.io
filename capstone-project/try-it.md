@@ -9,7 +9,7 @@ description: Try the LoNSeMonSy dashboard in your browser with fake data.
 
 # Try LoNSeMonSy
 
-**This is a simulation of our real Grafana screen, with fake data.** Click through the pages, hit **Run lsmsy test** to set off a test alarm, and **Reset** to start over.
+**This is a simulation of our real Grafana screen, with fake data.**
 
 {% include lonsemonsy-sim.html %}
 
