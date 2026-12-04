@@ -238,3 +238,8 @@ html.fs-lock, html.fs-lock body { overflow: hidden; }
 .nf.is-fs { background: var(--bg); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 16px; }
 .nf.is-fs .nf-rig { width: min(94vw, calc((100vh - 110px) * 1.6)); max-width: none; }
 .nf.is-fs .nf-bar { margin-top: 12px; }
+
+.h-try { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.try-now { font-size: 15px; font-weight: 600; background: var(--blue); color: #fff; text-decoration: none; border-radius: 6px; padding: 6px 14px; }
+.try-now:hover { background: var(--blue-hover); color: #fff; }
+:root[data-theme="dark"] .try-now, :root[data-theme="dark"] .try-now:hover { color: #0f1420; }
