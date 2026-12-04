@@ -19,7 +19,7 @@ hide_crumbs: true
 
 <p class="update"><b>December 2026</b>LoNSeMonSy is done. Avery, Logan and I showed it at CPSC 355 Demo Day on December 2.</p>
 
-## LoNSeMonSy
+<h2 class="h-try">LoNSeMonSy <a class="try-now" href="{{ '/capstone-project/try-it.html' | relative_url }}">&#9654; Try it now</a></h2>
 
 <div class="lon-head">
   <img class="shield" src="{{ '/assets/images/capstone/lonsemonsy-shield.png' | relative_url }}" alt="" data-no-lightbox="true" width="214" height="181">
@@ -46,7 +46,7 @@ Grafana is the main screen. **The box below is a simulation of our real Grafana,
   <a class="btn" href="{{ site.lonsemonsy_repo }}">Code on GitHub</a>
 </p>
 
-## NotAFluke
+<h2 class="h-try">NotAFluke <a class="try-now" href="{{ '/notafluke/try-it.html' | relative_url }}">&#9654; Try it now</a></h2>
 
 <div class="lon-head"><img src="{{ '/assets/images/notafluke/notafluke-logo.png' | relative_url }}" alt="Not A Fluke logo" data-no-lightbox="true" width="512" height="341" style="width: 200px;"></div>
 
