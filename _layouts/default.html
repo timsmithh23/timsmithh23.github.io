@@ -24,7 +24,7 @@
         {% if page.collection == "posts" %}<span class="crumb-date">{{ page.date | date: "%b %-d, %Y" }}</span>{% endif %}
       </p>
       {% endunless %}
-      {% if page.try_url %}<a class="try-me" href="{{ page.try_url | relative_url }}"><span>&#9654; Try me</span><small>in your browser</small></a>{% endif %}
+      {% if page.try_url %}<a class="try-me" href="{{ page.try_url | relative_url }}">&#9654; Try it <small>in your browser</small></a>{% endif %}
       <article class="prose">
         {{ content }}
       </article>

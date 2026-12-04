@@ -38,6 +38,22 @@
       clips.forEach(function (v) { v.controls = true; });
     }
 
+    // full screen for the simulators (real full screen where the browser allows it, otherwise fill the window)
+    document.querySelectorAll('[data-fs]').forEach(function (b) {
+      var box = b.closest('[data-fs-root]'); if (!box) return;
+      function label(on) { b.innerHTML = on ? '\u2715 Exit full screen' : '\u26F6 Full screen'; }
+      function set(on) { box.classList.toggle('is-fs', on); document.documentElement.classList.toggle('fs-lock', on && !document.fullscreenElement); label(on); }
+      b.addEventListener('click', function () {
+        var on = box.classList.contains('is-fs');
+        if (document.fullscreenElement) { document.exitFullscreen(); return; }
+        if (on) { set(false); return; }
+        if (box.requestFullscreen) box.requestFullscreen().then(function () { set(true); }, function () { set(true); });
+        else set(true);
+      });
+      document.addEventListener('fullscreenchange', function () { if (!document.fullscreenElement && box.classList.contains('is-fs')) set(false); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && box.classList.contains('is-fs') && !document.fullscreenElement) set(false); });
+    });
+
     document.querySelectorAll('[data-deck]').forEach(function (deck) {
       var slides = deck.querySelectorAll('.deck-slide');
       var count = deck.querySelector('[data-count]');
