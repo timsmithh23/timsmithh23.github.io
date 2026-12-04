@@ -39,6 +39,7 @@
     --term-bg: #0b0d10;
     color-scheme: dark;
   }
+  :root:not([data-theme="light"]) .wordmark, :root:not([data-theme="light"]) .prose .wordmark-plate { display: inline-block; background: #f3f2ee; padding: 10px 16px; }
 }
 :root[data-theme="dark"] {
   --bg: #101317;
@@ -154,8 +155,12 @@ img { max-width: 100%; height: auto; }
   border-bottom: 1px solid var(--rule);
 }
 
-.feature { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 36px; align-items: start; }
-.feature-logo { width: 240px; display: block; border: 1px solid #000; }
+.feature { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 36px; align-items: start; }
+.feature-logo { width: 180px; display: block; }
+.wordmark { margin: 0 0 18px !important; }
+.wordmark img, .prose .wordmark-plate img { display: block; width: 360px; max-width: 100%; border: 0; margin: 0; }
+.prose .wordmark-plate { display: inline-block; margin: 0 0 24px; }
+:root[data-theme="dark"] .wordmark, :root[data-theme="dark"] .prose .wordmark-plate { display: inline-block; background: #f3f2ee; padding: 10px 16px; }
 .feature h3 { font-size: 34px; line-height: 1.1; font-weight: 600; letter-spacing: -0.01em; margin: 0; }
 .feature .sub { font: 400 14px/1.4 var(--mono); color: var(--muted); margin: 6px 0 16px; }
 .feature p { margin: 0 0 16px; max-width: 46em; }
@@ -308,7 +313,7 @@ a.ports-row:hover .c-name { text-decoration: underline; text-underline-offset: 3
 @media (max-width: 900px) {
   .hero { grid-template-columns: 1fr; gap: 32px; padding-top: 48px; padding-bottom: 40px; }
   .feature { grid-template-columns: minmax(0, 1fr); gap: 24px; }
-  .feature-logo { width: 160px; }
+  .feature-logo { width: 110px; }
   .split { grid-template-columns: 1fr; gap: 40px; }
   .page { grid-template-columns: 1fr; gap: 20px; padding-top: 20px; }
   .side-box { position: static; border: 1px solid var(--rule); background: var(--surface); padding: 12px 14px; }
