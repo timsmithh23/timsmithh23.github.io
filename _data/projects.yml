@@ -1,0 +1,49 @@
+# Home page project list, shown like "show interfaces status"
+- port: Gi0/1
+  name: LoNSeMonSy (capstone)
+  url: /capstone-project.html
+  status: connected
+  date: Dec 2026
+  tags: Wazuh, Grafana, Suricata, AI
+- port: Gi0/2
+  name: Pulling Cisco configs with Netmiko
+  url: /posts/network-automation/
+  status: connected
+  date: Mar 2026
+  tags: Python, Cisco, automation
+- port: Gi0/3
+  name: Active Directory + Splunk lab
+  url: /posts/active-directory/
+  status: connected
+  date: Nov 2025
+  tags: AD, Splunk, Kali
+- port: Gi0/4
+  name: Router-on-a-stick with VLANs
+  url: /posts/packet-tracer/roas-vlans-packet-tracer.html
+  status: connected
+  date: Sep 2025
+  tags: Packet Tracer, VLANs
+- port: Gi0/5
+  name: Nextcloud on the Optiplex
+  url: /proxmox-homelab/optiplex/nextcloud/
+  status: connected
+  date: Sep 2025
+  tags: Proxmox, Nextcloud
+- port: Gi0/6
+  name: pfSense in Proxmox
+  url: /proxmox-homelab/inspiron-server/pfsense-test/
+  status: connected
+  date: Aug 2025
+  tags: pfSense, firewall
+- port: Gi0/7
+  name: Proxmox VE on a Dell Inspiron
+  url: /proxmox-homelab/inspiron-server/proxmox-test/
+  status: connected
+  date: Aug 2025
+  tags: Proxmox, homelab
+- port: Gi0/8
+  name: Next lab
+  url: /posts/upcoming/upcoming.html
+  status: notconnect
+  date: "--"
+  tags: soon

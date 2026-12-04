@@ -3,23 +3,42 @@ title: Capstone Project
 layout: default
 nav_order: 2
 has_children: true
+description: LoNSeMonSy, a local network security monitoring system.
 ---
 
-<img src="{{ '/assets/images/capstone/LoNSeMonSy Logo.png' | relative_url }}" alt="LoNSeMonSy Logo" style="width: 320px; height: auto; display: block; margin: 0 auto 1rem;" />
+<img src="{{ '/assets/images/capstone/LoNSeMonSy Logo.png' | relative_url }}" alt="LoNSeMonSy Logo" data-no-lightbox="true" style="width: 220px; height: auto; display: block; margin: 0 0 1.5rem; border: 1px solid #000;" />
 
-# Capstone Project
+# Capstone Project: LoNSeMonSy
 
-This section contains information about my LoNSeMonSy capstone project and its progress.
+LoNSeMonSy (Local Network Security Monitoring System) is the capstone my teammates Avery, Logan and I built over two semesters of Software Engineering (CPSC 354 and 355).
 
 ## Project Progress
 
 **Current Status:** {{ site.data.progress.status }}
 
-{% assign hue = site.data.progress.value | times: 1.2 %}
-<div style="background-color: #e9ecef; border-radius: 4px; height: 24px; overflow: hidden; margin-bottom: 1rem;">
-  <div style="background-color: hsl({{ hue }}, 100%, 50%); height: 100%; width: {{ site.data.progress.value }}%; display: flex; align-items: center; justify-content: center; color: white; font-size: 0.8rem; font-weight: bold; border-radius: 4px; transition: all 0.3s ease;">
-    {{ site.data.progress.value }}%
-  </div>
+<div class="meter" role="img" aria-label="Progress {{ site.data.progress.value }} percent">
+  <div class="meter-row"><span>Progress</span><span>{{ site.data.progress.value }}%</span></div>
+  <div class="meter-bar"><span style="width: {{ site.data.progress.value }}%"></span></div>
 </div>
 
-Implementation in progress across two semesters with my development team.
+## What it does
+
+LoNSeMonSy turns one Ubuntu server into a security monitor for a small network. One script installs and sets up everything:
+
+- **Wazuh** watches the computers, and blocks an IP for 10 minutes when it keeps failing to log in
+- **Suricata** catches port scans
+- **NetAlertX** finds new devices on the network
+- **Grafana** is the main screen: alarms, devices, vulnerabilities, audit and system health, with email alarms
+- **AI alarm explainer**: a small model running on the local network writes a plain-English note for each serious alarm
+- Nightly backups, an update check, and remote access over Tailscale
+
+## Get it
+
+The code is on GitHub: [LoNSeMonSy/Main]({{ site.lonsemonsy_repo }}). To install on Ubuntu 22.04 or 24.04:
+
+```bash
+git clone https://github.com/LoNSeMonSy/Main.git lonsemonsy && cd lonsemonsy
+sudo ./setup/setup.sh
+```
+
+The pages below are from earlier in the project: the pitch I gave the class and how our team reached the lab remotely.

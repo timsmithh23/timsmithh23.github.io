@@ -1,50 +1,98 @@
 ---
 title: Home
-layout: default
+layout: home
 nav_order: 1
 ---
 
-# Welcome!
-
-Hi, I'm an IT student passionate about networking, security, and building labs. This is where I document what I'm working on and what I learn along the way.
-
-
-## Current Update: ##
-**(Updated 9/10/2026)**
-
-I got my CCNA back in April, which freed me up to put more focus into my capstone work. My old homelab has since evolved into my LoNSeMonSy capstone project, which my teammates Logan and Avery are working on with me. I'm currently focused on two concurrent capstone projects alongside the rest of my coursework, and this is the final semester for both. I’ll be documenting my progress as my group and I design and build it. I think it’ll cover a lot of the areas I’m interested in, like security, load-balancing, local AI LLMs, and open source system designs.
-
----
-
-Explore my [Capstone Project]({{ '/capstone-project.html' | relative_url }}) to learn about **LoNSeMonSy**, my network security monitoring system, or check out my [Homelab Overview]({{ '/homelab-overview.html' | relative_url }}) for my infrastructure projects.
-
-## Capstone Prototype Progress
-
-**Current Status:** {{ site.data.progress.status }}
-
-{% assign hue = site.data.progress.value | times: 1.2 %}
-<div style="background-color: #e9ecef; border-radius: 4px; height: 24px; overflow: hidden; margin-bottom: 1rem;">
-  <div style="background-color: hsl({{ hue }}, 100%, 50%); height: 100%; width: {{ site.data.progress.value }}%; display: flex; align-items: center; justify-content: center; color: white; font-size: 0.8rem; font-weight: bold; border-radius: 4px; transition: all 0.3s ease;">
-    {{ site.data.progress.value }}%
+<section class="wrap hero">
+  <div class="hero-text">
+    <p class="kicker">IT student &middot; CCNA</p>
+    <h1>Tim Smith</h1>
+    <p class="lede">I'm an IT student into networking, security, and building labs. This is where I write down what I build and what I learned doing it.</p>
+    <p class="actions">
+      <a class="btn btn-main" href="{{ site.resume | relative_url }}" target="_blank" rel="noopener">Resume (PDF)</a>
+      <a class="btn" href="{{ site.linkedin }}">LinkedIn</a>
+      <a class="btn" href="{{ site.github }}">GitHub</a>
+    </p>
   </div>
-</div>
+  <pre class="term" aria-label="About me"><span class="prompt">tim@lab:~$</span> show version
+<span class="k">Name</span>      Tim Smith
+<span class="k">Focus</span>     networking, security
+<span class="k">Cert</span>      CCNA (April 2026)
+<span class="k">Lab</span>       Proxmox, Cisco 3560-CX
+<span class="k">Capstone</span>  LoNSeMonSy v1.0.0
+<span class="prompt">tim@lab:~$</span> <span class="cursor"></span></pre>
+</section>
 
----
+<section class="wrap update">
+  <p><span class="tag">Update &middot; Dec 2026</span> LoNSeMonSy is finished. Avery, Logan and I showed it at CPSC 355 Demo Day on December 2. Version 1.0.0 is on GitHub, and it installs on an Ubuntu server with one command.</p>
+</section>
 
-## Recent Posts
+<section class="wrap block" id="lonsemonsy">
+  <h2 class="label-head">Capstone</h2>
+  <div class="feature">
+    <img class="feature-logo" src="{{ '/assets/images/capstone/LoNSeMonSy Logo.png' | relative_url }}" alt="LoNSeMonSy logo" data-no-lightbox="true" width="1024" height="1024">
+    <div class="feature-body">
+      <h3>LoNSeMonSy</h3>
+      <p class="sub">Local Network Security Monitoring System</p>
+      <p>Security monitoring for small networks, like a small office with no IT person. One script sets up an Ubuntu server that watches the network. Wazuh watches the computers and blocks IPs that keep failing to log in. Suricata catches port scans, NetAlertX spots new devices, and Grafana shows the alarms and emails them out. A small AI model running on the same network writes a plain-English note for each serious alarm.</p>
+      <div class="meter" role="img" aria-label="Progress {{ site.data.progress.value }} percent">
+        <div class="meter-row"><span>Progress</span><span>{{ site.data.progress.value }}%</span></div>
+        <div class="meter-bar"><span style="width: {{ site.data.progress.value }}%"></span></div>
+        <p class="meter-note">{{ site.data.progress.status }}</p>
+      </div>
+      <ul class="chips">
+        <li>Wazuh</li><li>Suricata</li><li>NetAlertX</li><li>Grafana</li><li>InfluxDB</li><li>Docker</li><li>Ollama</li><li>Tailscale</li>
+      </ul>
+      <pre class="install"><code>git clone https://github.com/LoNSeMonSy/Main.git lonsemonsy && cd lonsemonsy
+sudo ./setup/setup.sh</code></pre>
+      <p class="actions">
+        <a class="btn btn-main" href="{{ site.lonsemonsy_repo }}">Code on GitHub</a>
+        <a class="btn" href="{{ '/capstone-project.html' | relative_url }}">Project pages</a>
+        <a class="btn" href="{{ '/capstone-project/pitch.html' | relative_url }}">Pitch slides</a>
+      </p>
+    </div>
+  </div>
+</section>
 
-{% assign sorted_posts = site.posts | sort: 'date' | reverse %}
-{% for post in sorted_posts limit:5 %}
-- **[{{ post.title }}]({{ post.url | relative_url }})** - {{ post.date | date: "%B %d, %Y" }}
-{% endfor %}
+<section class="wrap block" id="projects">
+  <h2 class="label-head">Projects and labs</h2>
+  <p class="hint"><span class="prompt">tim@lab#</span> show interfaces status</p>
+  <div class="ports" role="table" aria-label="Projects">
+    <div class="ports-row ports-head" role="row">
+      <span role="columnheader">Port</span><span role="columnheader">Name</span><span role="columnheader">Status</span><span role="columnheader">Date</span><span role="columnheader">Tags</span>
+    </div>
+    {% for p in site.data.projects %}
+    <a class="ports-row" role="row" href="{{ p.url | relative_url }}">
+      <span class="c-port" role="cell">{{ p.port }}</span>
+      <span class="c-name" role="cell">{{ p.name }}</span>
+      <span class="c-status {{ p.status }}" role="cell">{{ p.status }}</span>
+      <span class="c-date" role="cell">{{ p.date }}</span>
+      <span class="c-tags" role="cell">{{ p.tags }}</span>
+    </a>
+    {% endfor %}
+  </div>
+  <p class="more">More in the <a href="{{ '/homelab-overview.html' | relative_url }}">homelab overview</a>, the <a href="{{ '/proxmox-homelab/' | relative_url }}">Proxmox pages</a>, and <a href="{{ '/mistakes/' | relative_url }}">mistakes I've made</a>.</p>
+</section>
 
----
-
-## My Resume
-
-<iframe src="{{ '/assets/images/resume/Tim Smith 2026 Resume.pdf' | relative_url }}" width="100%" height="900px" style="border: 1px solid #ccc; border-radius: 8px;"></iframe>
-
-<p style="text-align: center; margin-top: 1rem;">
-  <a href="{{ '/assets/images/resume/Tim Smith 2026 Resume.pdf' | relative_url }}" target="_blank" style="display: inline-block; padding: 0.5rem 1.2rem; background-color: #0d6efd; color: white; border-radius: 6px; text-decoration: none; font-weight: bold;">📄 Can't see the resume? Open it here</a>
-</p>
-
+<section class="wrap block split" id="writing">
+  <div>
+    <h2 class="label-head">Recent posts</h2>
+    <ul class="posts">
+      {% assign sorted_posts = site.posts | sort: 'date' | reverse %}
+      {% for post in sorted_posts limit:6 %}
+      <li><a href="{{ post.url | relative_url }}"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y-%m-%d" }}</time><span>{{ post.title }}</span></a></li>
+      {% endfor %}
+    </ul>
+  </div>
+  <div>
+    <h2 class="label-head" id="resume">Resume</h2>
+    <p>My 2026 resume as a PDF.</p>
+    <p class="actions">
+      <a class="btn btn-main" href="{{ site.resume | relative_url }}" target="_blank" rel="noopener">Open resume</a>
+      <a class="btn" href="{{ site.resume | relative_url }}" download>Download</a>
+    </p>
+    <h2 class="label-head" id="contact">Contact</h2>
+    <p>The best way to reach me is a message on <a href="{{ site.linkedin }}">LinkedIn</a>. My code is on <a href="{{ site.github }}">GitHub</a>.</p>
+  </div>
+</section>

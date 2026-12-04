@@ -1,0 +1,13 @@
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="{{ '/' | relative_url }}"><span class="led" aria-hidden="true"></span>tim smith</a>
+    <nav class="topnav" aria-label="Main">
+      {% assign u = page.url %}
+      <a href="{{ '/capstone-project.html' | relative_url }}"{% if u contains '/capstone-project' %} aria-current="page"{% endif %}>lonsemonsy</a>
+      <a href="{{ '/homelab-overview.html' | relative_url }}"{% if u contains '/homelab-overview' or u contains '/proxmox-homelab' %} aria-current="page"{% endif %}>homelab</a>
+      <a href="{{ '/security-labs.html' | relative_url }}"{% if u contains '/security-labs' or u contains '/posts/' %} aria-current="page"{% endif %}>labs</a>
+      <a href="{{ site.resume | relative_url }}" target="_blank" rel="noopener">resume</a>
+      <button class="theme-btn" type="button" aria-label="Switch light or dark mode"><span class="theme-word">dark</span></button>
+    </nav>
+  </div>
+</header>

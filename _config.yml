@@ -1,39 +1,19 @@
-title: "Tim's Educational Projects"
-description: My journey with homelab projects to develop my I.T. skills!
-theme: just-the-docs
-remote_theme: just-the-docs/just-the-docs
+title: "Tim Smith"
+description: IT student. Networking, security, and homelab projects.
+url: "https://timsmithh23.github.io"
+
+author: Tim Smith
+github: https://github.com/timsmithh23
+linkedin: https://www.linkedin.com/in/tim-smithh23/
+resume: "/assets/images/resume/Tim Smith 2026 Resume.pdf"
+lonsemonsy_repo: https://github.com/LoNSeMonSy/Main
 
 favicon: "/favicon.ico"
 
-url: "https://timsmithh23.github.io"
+exclude:
+  - .vscode
+  - vendor
 
-aux_links:
-  My LinkedIn: [https://www.linkedin.com/in/tim-smithh23/]
-  My Resume: [/assets/images/resume/Tim Smith 2026 Resume.pdf]
-
-# Remove default Just the Docs footer text hg
-footer_content: ""
-
-# Hide posts from the sidebar/nav by default
-defaults:
-  - scope:
-      path: "_posts"
-      type: "posts"
-    values:
-      nav_exclude: true
-
-just_the_docs:
-  custom_css:
-    - "assets/css/custom.css"
-  custom_js:
-    - "assets/js/lightbox.js"
-  color_scheme_toggle: true
-  color_scheme_default: auto
-
-# Suppress Sass deprecation warnings from theme
+# Suppress Sass deprecation warnings
 sass:
   quiet_deps: true
-  silence_deprecations:
-    - import
-    - color-functions
-    - global-builtin
