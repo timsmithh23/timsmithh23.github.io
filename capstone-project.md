@@ -46,8 +46,7 @@ These are the real pages from our own server. Want to click around yourself? Hit
 The code is on our [GitHub page]({{ site.lonsemonsy_repo }}). It installs with one command on Ubuntu 22.04 or 24.04:
 
 ```bash
-git clone https://github.com/LoNSeMonSy/Main.git lonsemonsy && cd lonsemonsy
-sudo ./setup/setup.sh
+git clone https://github.com/LoNSeMonSy/Main.git lonsemonsy && cd lonsemonsy && sudo ./setup/setup.sh
 ```
 
 ## More
