@@ -30,7 +30,7 @@ The app is Python with Tkinter for the screen. It uses lldpd for LLDP, Scapy to 
 
 ## How we made it
 
-Chris, Matt, Zach and I built it together. We tested everything by hand on the Pi.
+Chris, Matt, Zach and I built it together using Claude Code. We tested every feature and checked the results by hand on the Pi to make sure it worked and the numbers were right.
 
 <p class="actions">
   <a class="btn" href="https://github.com/chrisf2020/Not-A-Fluke">Code on GitHub</a>
