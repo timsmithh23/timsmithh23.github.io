@@ -84,7 +84,7 @@
         { t: ago(47), dev: 'nas-01', user: 'admin', from: 'hidden', what: 'PAM: User login failed.', n: 1 }
       ],
       backups: [0, 1, 2, 3, 4, 5].map(function (i) { var d = ago(i * 1440); d.setHours(1, 0, 4 + i, 0); if (d > new Date()) d = new Date(d - 864e5); return { t: d, store: i % 2 ? 'Cloud' : 'Local', ok: true, size: (412 + i * 3) + ' MB', by: 'nightly' }; }),
-      running: false
+      running: false, device: 'All'
     };
   }
 
@@ -139,14 +139,27 @@
         return h;
       },
       vulns: function () {
-        var h = stat('s3', 'Critical', 3, 'c-crit') + stat('s3', 'High', 41, 'c-orange') + stat('s3', 'Medium', 88, 'c-yellow') + stat('s3', 'Low', 12, 'c-blue2');
-        h += panel('s6', 'Software to update first', table(['Software', 'Critical and high issues'],
-          [['Google Chrome', 14], ['Mozilla Firefox', 9], ['openssl', 7], ['Adobe Acrobat Reader', 6], ['curl', 4], ['7-Zip', 3]].map(function (r) { return { cells: r }; })));
-        h += panel('s6', 'Devices', table(['Device', 'Critical', 'High', 'Medium', 'Low'],
-          [['office-pc-1', 2, 19, 37, 4], ['front-desk', 1, 15, 30, 5], ['nas-01', 0, 7, 21, 3]].map(function (r) { return { cells: r }; })));
+        var V = {
+          'office-pc-1': { c: [2, 19, 37, 4], sw: [['Google Chrome', 9], ['Mozilla Firefox', 9], ['Adobe Acrobat Reader', 2], ['7-Zip', 1]],
+            fix: [['Google Chrome', 'Update to 131.0.6778.86 or newer', 'CVE-2026-1102'], ['Mozilla Firefox', 'Update to 133.0 or newer', 'CVE-2026-0944']] },
+          'front-desk': { c: [1, 15, 30, 5], sw: [['Google Chrome', 5], ['Adobe Acrobat Reader', 4], ['7-Zip', 2]],
+            fix: [['Adobe Acrobat Reader', 'Update to 24.005.20320 or newer', 'CVE-2026-0871'], ['7-Zip', 'Update to 24.09 or newer', 'CVE-2026-0411']] },
+          'nas-01': { c: [0, 7, 21, 3], sw: [['openssl', 7], ['curl', 4]],
+            fix: [['openssl', 'No fix released yet', 'CVE-2026-2214'], ['curl', 'Update to 8.11.1 or newer', 'CVE-2026-1305']] }
+        };
+        var names = Object.keys(V), pick = S.device === 'All' ? names : [S.device];
+        var c = [0, 0, 0, 0], sw = {}, fix = [];
+        pick.forEach(function (n) {
+          V[n].c.forEach(function (v, i) { c[i] += v; });
+          V[n].sw.forEach(function (x) { sw[x[0]] = (sw[x[0]] || 0) + x[1]; });
+          V[n].fix.forEach(function (x) { fix.push([n].concat(x)); });
+        });
+        var swRows = Object.keys(sw).sort(function (a, b) { return sw[b] - sw[a]; }).map(function (k2) { return { cells: [k2, sw[k2]] }; });
+        var h = stat('s3', 'Critical', c[0], 'c-crit') + stat('s3', 'High', c[1], 'c-orange') + stat('s3', 'Medium', c[2], 'c-yellow') + stat('s3', 'Low', c[3], 'c-blue2');
+        h += panel('s6', 'Software to update first', table(['Software', 'Critical and high issues'], swRows));
+        h += panel('s6', 'Devices', table(['Device', 'Critical', 'High', 'Medium', 'Low'], pick.map(function (n) { return { cells: [n].concat(V[n].c) }; })));
         h += panel('s12', 'What to fix', table(['Device', 'Software', 'What to do', 'CVE'],
-          [['office-pc-1', 'Google Chrome', 'Update to 131.0.6778.86 or newer', 'CVE-2026-1102'], ['front-desk', 'Adobe Acrobat Reader', 'Update to 24.005.20320 or newer', 'CVE-2026-0871'], ['nas-01', 'openssl', 'No fix released yet', 'CVE-2026-2214']]
-            .map(function (r) { r[3] = '<span class="g-link">' + r[3] + ' ↗</span>'; return { cells: r }; })));
+          fix.map(function (r) { r[3] = '<span class="g-link">' + r[3] + ' \u2197</span>'; return { cells: r }; })));
         return h;
       },
       audit: function () {
@@ -179,7 +192,12 @@
       }
     };
 
+    var vars = root.querySelector('[data-g-vars]');
+    vars.addEventListener('change', function (e) { S.device = e.target.value; draw(); });
     function draw() {
+      vars.hidden = page !== 'vulns';
+      vars.innerHTML = '<label class="g-var"><span>Device</span><select>' + ['All', 'office-pc-1', 'front-desk', 'nas-01'].map(function (d) {
+        return '<option' + (d === S.device ? ' selected' : '') + '>' + d + '</option>'; }).join('') + '</select></label>';
       tabs.querySelectorAll('[data-p]').forEach(function (b) { b.setAttribute('aria-selected', b.getAttribute('data-p') === page ? 'true' : 'false'); });
       body.innerHTML = R[page]();
       ['alarms', 'ai', 'alerts', 'failedRows', 'backups'].forEach(function (key) { S[key].forEach(function (x) { delete x.isNew; }); });

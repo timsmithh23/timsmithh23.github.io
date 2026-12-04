@@ -109,3 +109,8 @@
 .prose .gsim p { margin: 0 0 8px; font-size: 13px; }
 .prose .gsim pre.g-term { margin: 0; border: 0; border-radius: 0; font-size: 12px; max-height: 150px; overflow-y: auto; }
 @media (max-width: 760px) { .prose .gsim table.g-t { min-width: 560px; } }
+
+.g-vars { margin: 0 0 8px; }
+.g-var { display: inline-flex; align-items: stretch; border: 1px solid var(--g-btn-line); border-radius: 4px; overflow: hidden; font-size: 12px; background: var(--g-btn); }
+.g-var span { padding: 5px 9px; border-right: 1px solid var(--g-btn-line); color: var(--g-ink); font-weight: 500; background: var(--g-bg); }
+.g-var select { font: inherit; border: 0; background: var(--g-btn); color: var(--g-ink); padding: 4px 6px; cursor: pointer; }
