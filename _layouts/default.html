@@ -6,7 +6,7 @@
 <body>
 {% include gtm_noscript.html %}
 {% include header.html %}
-<div class="wrap page">
+<div class="w page">
   <aside class="side">
     <details class="side-box" open>
       <summary>Pages</summary>
@@ -15,7 +15,7 @@
   </aside>
   <main class="doc" id="main">
     <p class="crumbs">
-      <a href="{{ '/' | relative_url }}">~</a>
+      <a href="{{ '/' | relative_url }}">Home</a>
       {% if page.grand_parent %}<span>/</span>{{ page.grand_parent }}{% endif %}
       {% if page.parent %}<span>/</span>{{ page.parent }}{% endif %}
       <span>/</span>{{ page.title }}
@@ -29,12 +29,12 @@
     {% if page.parent %}{% assign kids = kids | where: "grand_parent", page.parent %}{% else %}{% assign kids = kids | where_exp: "p", "p.grand_parent == nil" %}{% endif %}
     {% if kids.size > 0 %}
     <section class="kids">
-      <h2 class="label-head">In this section</h2>
-      <ul class="kid-list">
+      <p class="kick">In this section</p>
+      <div class="list">
         {% for k in kids %}
-        <li><a href="{{ k.url | relative_url }}"><span>{{ k.title }}</span>{% if k.description %}<small>{{ k.description }}</small>{% endif %}</a></li>
+        <a href="{{ k.url | relative_url }}"><span>{{ k.title }}</span><small class="tags">Read &rarr;</small></a>
         {% endfor %}
-      </ul>
+      </div>
     </section>
     {% endif %}
     {% endif %}

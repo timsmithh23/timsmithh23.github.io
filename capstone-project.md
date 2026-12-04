@@ -41,4 +41,14 @@ git clone https://github.com/LoNSeMonSy/Main.git lonsemonsy && cd lonsemonsy
 sudo ./setup/setup.sh
 ```
 
+## Demo Day
+
+So here's what it looks like, and the slides we presented on December 2.
+
+{% include lonsemonsy-media.html %}
+
+{% include slides.html %}
+
+## Earlier in the project
+
 The pages below are from earlier in the project: the pitch I gave the class, and how our team got into the lab remotely.
