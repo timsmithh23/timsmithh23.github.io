@@ -114,3 +114,5 @@
 .g-var { display: inline-flex; align-items: stretch; border: 1px solid var(--g-btn-line); border-radius: 4px; overflow: hidden; font-size: 12px; background: var(--g-btn); }
 .g-var span { padding: 5px 9px; border-right: 1px solid var(--g-btn-line); color: var(--g-ink); font-weight: 500; background: var(--g-bg); }
 .g-var select { font: inherit; border: 0; background: var(--g-btn); color: var(--g-ink); padding: 4px 6px; cursor: pointer; }
+
+.g-sim { display: inline-block; background: #f2b324; color: #1b1b1b; font-weight: 800; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; border-radius: 3px; padding: 2px 7px; margin-right: 6px; vertical-align: 1px; }

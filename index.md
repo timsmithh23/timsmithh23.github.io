@@ -37,7 +37,7 @@ Wazuh catches attacks and blocks anyone who keeps guessing passwords for 10 minu
   <p class="meter-note">{{ site.data.progress.status }}</p>
 </div>
 
-Grafana is the main screen. This copy runs on fake data, so click around, hit **Run lsmsy test** to set off a test alarm, and **Reset** to start over.
+Grafana is the main screen. **The box below is a simulation of our real Grafana, with fake data.** Click around, hit **Run lsmsy test** to set off a test alarm, and **Reset** to start over.
 
 {% include lonsemonsy-sim.html %}
 
