@@ -1,0 +1,21 @@
+{% assign sdir = '/assets/media/slides/' | relative_url %}
+{% assign mdir = '/assets/media/lonsemonsy/' | relative_url %}
+<div class="deck" data-deck>
+  <div class="deck-stage">
+    {% for s in site.data.slides %}
+    {% capture num %}{% if s.n < 10 %}0{% endif %}{{ s.n }}{% endcapture %}
+    <div class="deck-slide{% if forloop.first %} on{% endif %}" data-n="{{ s.n }}">
+      {% if s.video %}
+      <video src="{{ mdir }}{{ s.video }}.mp4" poster="{{ mdir }}{{ s.video }}-poster.jpg" muted loop playsinline preload="none" aria-label="{{ s.alt }}"></video>
+      {% else %}
+      <img src="{{ sdir }}slide-{{ num }}.jpg" alt="Demo Day slide {{ s.n }}" {% unless forloop.first %}loading="lazy" {% endunless %}width="1600" height="900" data-no-lightbox="true">
+      {% endif %}
+    </div>
+    {% endfor %}
+  </div>
+  <div class="deck-bar">
+    <button type="button" class="deck-btn" data-prev aria-label="Previous slide">&larr; Back</button>
+    <span class="deck-count"><b data-count>1</b> / {{ site.data.slides.size }}</span>
+    <button type="button" class="deck-btn" data-next aria-label="Next slide">Next &rarr;</button>
+  </div>
+</div>
