@@ -46,6 +46,17 @@ Grafana is the main screen. Click through the tabs to see each page.
   <a class="btn" href="{{ site.lonsemonsy_repo }}">Code on GitHub</a>
 </p>
 
+## NotAFluke
+
+<div class="lon-head"><img src="{{ '/assets/images/notafluke/notafluke-logo.png' | relative_url }}" alt="Not A Fluke logo" data-no-lightbox="true" width="512" height="341" style="width: 200px;"></div>
+
+My other capstone. It's a network tester like a Fluke, but it runs on a Raspberry Pi with a 7" touch screen. Plug it into a drop and it shows the switch, port, VLAN and PoE, then tests DNS, ping and speed.
+
+<p class="actions">
+  <a class="btn main" href="{{ '/notafluke.html' | relative_url }}">Try the simulator</a>
+  <a class="btn" href="https://github.com/chrisf2020/Not-A-Fluke">Code on GitHub</a>
+</p>
+
 ## Labs
 
 <ul class="list">

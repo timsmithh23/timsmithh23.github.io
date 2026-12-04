@@ -1,0 +1,43 @@
+<link rel="stylesheet" href="{{ '/assets/css/notafluke.css' | relative_url }}">
+<div class="nf wide" data-notafluke data-base="{{ site.baseurl }}">
+  <div class="nf-rig">
+    <div class="nf-case">
+      <div class="nf-screen">
+        <div class="nf-app" data-nf-app aria-label="NotAFluke app simulator">
+          <noscript><p class="nf-noscript">Turn on JavaScript to try the simulator.</p></noscript>
+        </div>
+        <span class="nf-glare" aria-hidden="true"></span>
+      </div>
+      <span class="nf-port" aria-hidden="true"></span>
+    </div>
+    <button type="button" class="nf-cable" data-nf-cable aria-label="Ethernet cable, plugged in. Click to unplug it.">
+      <svg viewBox="0 0 120 200" aria-hidden="true">
+        <defs>
+          <linearGradient id="nf-fade" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0.55" stop-color="#fff" stop-opacity="1"/>
+            <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+          </linearGradient>
+          <mask id="nf-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="200">
+            <rect x="0" y="0" width="120" height="200" fill="url(#nf-fade)"/>
+          </mask>
+        </defs>
+        <g class="nf-plug" mask="url(#nf-mask)">
+          <path d="M42 30 C 78 30, 96 38, 98 76 L 98 200" fill="none" stroke="#163c80" stroke-width="11" stroke-linecap="round"/>
+          <path d="M42 30 C 78 30, 96 38, 98 76 L 98 200" fill="none" stroke="#2f6fd6" stroke-width="8" stroke-linecap="round"/>
+          <path d="M44 28 C 76 28, 93 36, 95 72 L 95 200" fill="none" stroke="#7fb0ff" stroke-width="1.4" stroke-opacity="0.7"/>
+          <path d="M23 21 L 36 23 C 40 24, 44 26, 46 30 C 44 34, 40 36, 36 37 L 23 39 Z" fill="#2f6fd6" stroke="#163c80" stroke-width="1"/>
+          <path d="M27 24 L 27 36 M31 24.6 L 31 35.4" stroke="#163c80" stroke-width="0.9"/>
+          <rect x="0" y="21" width="24" height="18" rx="2" fill="#d9e3ea" fill-opacity="0.92" stroke="#8b99a3" stroke-width="1"/>
+          <path d="M6 21 L 9 15 L 21 16 L 21 21" fill="#c8d3db" stroke="#8b99a3" stroke-width="1"/>
+          <path d="M2 24 H 10 M2 26.5 H 10 M2 29 H 10 M2 31.5 H 10 M2 34 H 10 M2 36.5 H 10" stroke="#c9a227" stroke-width="1"/>
+          <path d="M11 25 H 22 M11 28 H 22 M11 31 H 22 M11 34 H 22" stroke="#e57c33" stroke-width="0.9" stroke-opacity="0.7"/>
+        </g>
+      </svg>
+    </button>
+  </div>
+  <p class="nf-bar">
+    <button type="button" class="nf-toggle" data-nf-toggle>Unplug the cable</button>
+    <span class="nf-hint">Tap the screen to start, then use it like the real thing.</span>
+  </p>
+</div>
+<script src="{{ '/assets/js/notafluke.js' | relative_url }}" defer></script>
