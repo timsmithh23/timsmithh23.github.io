@@ -30,9 +30,15 @@ LoNSeMonSy turns one Ubuntu computer into a security monitor for a small network
 - **Local AI** explains each serious alarm: what happened, how serious it is, and what to do.
 - **Backups** run every night on the server, with an optional copy in the cloud.
 
-## Grafana
+## Try it
 
-Click through the tabs to see each page.
+This is a copy of our Grafana screen with made-up data. Click through the pages, hit **Run lsmsy test** to set off a test alarm, and **Reset** to start over.
+
+{% include lonsemonsy-sim.html %}
+
+## The real thing
+
+These are the real pages from our own server.
 
 {% include grafana-tabs.html %}
 
