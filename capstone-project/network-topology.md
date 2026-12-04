@@ -1,7 +1,8 @@
 ---
 title: Network Topology
 layout: default
-parent: Capstone Project
+parent: LoNSeMonSy
+grand_parent: Capstone Projects
 nav_order: 2
 ---
 
