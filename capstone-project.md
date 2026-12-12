@@ -56,7 +56,7 @@ Wazuh is the detection engine. Agents on each computer send their security logs 
 | ufw | Ubuntu's firewall |
 | Docker Compose | runs Grafana, InfluxDB, NetAlertX, Telegraf, n8n and Ollama |
 
-Every version is pinned in `setup/PINNED_VERSIONS`, so two customers installed a month apart get the same stack. (An unpinned `grafana:latest` already caused a bug once.)
+Every version is pinned in `setup/PINNED_VERSIONS`, so two customers installed a month apart get the same stack.
 
 ![A customer's network with LoNSeMonSy]({{ '/assets/images/capstone/customer-topology.jpg' | relative_url }})
 
@@ -87,7 +87,7 @@ git clone https://github.com/LoNSeMonSy/Main.git lonsemonsy && cd lonsemonsy && 
 | Step | What it does |
 |---|---|
 | 1. Basics | makes the settings file (`appliance/.env`), installs curl and ufw, adds a 4 GB swap file under 8 GB of memory, finds the network |
-| 2. Questions | keep the IP fixed? business name? where alarm emails go? cloud backups? remote access and the AI? (type `?` at any question for help) |
+| 2. Questions | keep the IP fixed? business name? where alarm emails go? cloud backups? remote access and the AI? |
 | 3. Docker | installs Docker with Docker's own installer |
 | 4. Settings | random passwords and keys, the time zone, and the network to scan |
 | 5. Wazuh | installs the Wazuh server with Wazuh's own installer |
@@ -97,17 +97,9 @@ git clone https://github.com/LoNSeMonSy/Main.git lonsemonsy && cd lonsemonsy && 
 | 9. Backups | nightly backups at 1 AM, plus the first one now |
 | 10. Finish | daily update check, weekly report, the `lsmsy` command, then prints the addresses and passwords and sends a test alarm |
 
-Options go in front of the command, like `sudo SKIP_QUESTIONS=1 ./setup/setup.sh`: `SKIP_QUESTIONS`, `STATIC_IP`, `SKIP_WAZUH` (you already have a Wazuh server), `SKIP_SURICATA` and `SKIP_FIREWALL`.
-
 ### Protect a computer
 
-Install a Wazuh agent on it, pointed at the server. On Windows, in PowerShell as administrator:
-
-```powershell
-Invoke-WebRequest -Uri https://packages.wazuh.com/4.x/windows/wazuh-agent-4.14.8-1.msi -OutFile $env:tmp\wazuh-agent.msi; msiexec.exe /i $env:tmp\wazuh-agent.msi /q WAZUH_MANAGER='<lonsemonsy-ip>' WAZUH_AGENT_NAME='<pc-name>'; Start-Sleep 20; NET START WazuhSvc
-```
-
-On Linux, copy `wazuh/enroll-host.sh` over and run `sudo WAZUH_MANAGER=<lonsemonsy-ip> bash enroll-host.sh <pc-name>`.
+Each computer you want watched gets a Wazuh agent (Windows, Linux or macOS), pointed at the LoNSeMonSy server. The agent sends its security logs to the server.
 
 ## Detection
 
@@ -192,7 +184,7 @@ These are the real pages from our server:
 
 ## Backups
 
-Backups are encrypted with Restic: the settings, Grafana, NetAlertX, InfluxDB, and Wazuh's settings with the agents' keys. They run every night at 1 AM to the server, and to a Backblaze B2 or Amazon S3 bucket if you give one. It keeps 7 daily, 4 weekly and 6 monthly copies. Setup prints the backup password once, and a backup can't be restored without it. On a new machine, run setup, then `lsmsy restore cloud`.
+Backups are encrypted with Restic: the settings, Grafana, NetAlertX, InfluxDB, and Wazuh's settings with the agents' keys. They run every night at 1 AM to the server, and to a Backblaze B2 or Amazon S3 bucket if you give one. It keeps 7 daily, 4 weekly and 6 monthly copies.
 
 ## The lsmsy command
 
