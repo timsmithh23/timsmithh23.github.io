@@ -2,7 +2,13 @@
 <div class="gsim wide" data-fs-root data-gsim data-gtheme="light">
   <div class="g-bar">
     <span class="g-title"><span class="g-sim">Simulation</span> LoNSeMonSy <small>with fake data</small></span>
-    <button type="button" class="g-act go" data-g-test>&#9654; Run lsmsy test</button>
+    <label class="g-var g-pick"><span>Attack</span><select data-g-attack aria-label="Pick an attack to simulate">
+      <option value="ssh">SSH password guessing</option>
+      <option value="portscan">Port scan</option>
+      <option value="device">Unknown device joins</option>
+      <option value="windows">Windows wrong passwords</option>
+    </select></label>
+    <button type="button" class="g-act go" data-g-test>&#9654; Run attack</button>
     <button type="button" class="g-act" data-g-reset>Reset</button>
     <button type="button" class="g-act" data-g-theme>&#x1F319; Dark</button>
     <button type="button" class="g-act" data-fs>&#x26F6; Full screen</button>
