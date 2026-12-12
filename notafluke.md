@@ -52,7 +52,7 @@ cd Not-A-Fluke
 ./notafluke install
 ```
 
-`install` gets the packages from apt (python3-tk, python3-scapy, speedtest-cli, lldpd, iw, tcpdump, network-manager, Pillow and qrcode), adds the `notafluke` command, and makes it start on boot. It uses apt instead of pip because newer Pi OS and Debian block `sudo pip install`.
+`install` gets the packages from apt (python3-tk, python3-scapy, speedtest-cli, lldpd, iw, tcpdump, network-manager, Pillow and qrcode), adds the `notafluke` command, and makes it start on boot.
 
 | Command | What it does |
 |---|---|
@@ -63,8 +63,6 @@ cd Not-A-Fluke
 | `notafluke test` | runs the tests (no sudo, cable or screen needed) |
 | `notafluke update` | pulls the latest code and restarts |
 | `notafluke autostart on` / `off` | starts the app on boot, or doesn't |
-
-On a VM, it uses the first wired port it finds. `NOTAFLUKE_ETH=enp0s3 notafluke` picks one yourself.
 
 ## How a cable scan works
 
