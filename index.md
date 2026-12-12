@@ -37,10 +37,6 @@ Wazuh catches attacks and blocks anyone who keeps guessing passwords for 10 minu
   <p class="meter-note">{{ site.data.progress.status }}</p>
 </div>
 
-Grafana is the main screen. **The box below is a simulation of our real Grafana, with fake data.**
-
-{% include lonsemonsy-sim.html %}
-
 <p class="actions">
   <a class="btn main" href="{{ '/capstone-project.html' | relative_url }}">More about LoNSeMonSy</a>
   <a class="btn" href="{{ site.lonsemonsy_repo }}">Code on GitHub</a>

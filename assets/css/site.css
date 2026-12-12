@@ -247,3 +247,29 @@ html.fs-lock, html.fs-lock body { overflow: hidden; }
 .h-try .try-now.blog:hover { background: var(--blue); color: #fff; }
 :root[data-theme="dark"] .h-try .try-now.blog { background: transparent; color: var(--blue); }
 :root[data-theme="dark"] .h-try .try-now.blog:hover { background: var(--blue); color: #0f1420; }
+
+/* Try it now: a soft pulse so it's easy to spot */
+.h-try .try-now:not(.blog) { position: relative; animation: try-pulse 2.4s ease-out infinite; }
+@keyframes try-pulse {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--blue) 55%, transparent); transform: scale(1); }
+  12% { transform: scale(1.06); }
+  24% { transform: scale(1); }
+  70% { box-shadow: 0 0 0 12px color-mix(in srgb, var(--blue) 0%, transparent); }
+  100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--blue) 0%, transparent); }
+}
+.h-try .try-now:not(.blog):hover { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .h-try .try-now:not(.blog) { animation: none; } }
+
+/* On this page box */
+.toc { border: 1px solid var(--line); border-radius: 8px; background: var(--surface); padding: 14px 18px 10px; margin: 20px 0 28px; }
+.toc .toc-h { margin: 0 0 6px; font-weight: 700; font-size: 13px; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+.toc ul { margin: 0; padding-left: 18px; }
+.toc > ul { columns: 2; column-gap: 32px; padding-left: 0; list-style: none; }
+.toc > ul > li { break-inside: avoid; margin: 0 0 6px; }
+.toc > ul > li > a { font-weight: 600; }
+.toc li ul { margin: 2px 0 0; font-size: 14px; }
+.toc a { text-decoration: none; }
+.toc a:hover { text-decoration: underline; }
+@media (max-width: 640px) { .toc > ul { columns: 1; } }
+.prose h2[id], .prose h3[id] { scroll-margin-top: 76px; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
