@@ -495,7 +495,7 @@
         '</section>' +
         '<section class="nf-view" data-view="results">' + cableSeg(0) +
           '<div class="nf-scroll">' + SUMMARY_HTML +
-            '<div class="nf-line"><span data-tested>Tested: --</span>' + pill('QR', 'data-qr="results"') + pill('↻ Rescan', 'data-rescan', 'nf-wide') + '</div>' +
+            '<div class="nf-line"><span data-tested>Tested: --</span>' + pill('PDF', 'data-qr="results"') + pill('↻ Rescan', 'data-rescan', 'nf-wide') + '</div>' +
             resultCards +
           '</div></section>' +
         '<section class="nf-view" data-view="cable_speed">' + cableSeg(1) +
@@ -522,7 +522,7 @@
           '<div class="nf-hist" data-hist></div>' +
           '<div class="nf-nav">' + pill('‹ Newer', 'data-page="-1"') + '<span data-pages></span>' + pill('Older ›', 'data-page="1"') + '</div></section>' +
         '<section class="nf-view" data-view="speed_history">' + histSeg(1) + '<div class="nf-scroll" data-sh></div></section>' +
-        '<section class="nf-view" data-view="detail">' + header('Scan detail', 'detail', pill('QR', 'data-qr="detail"', 'nf-right')) +
+        '<section class="nf-view" data-view="detail">' + header('Scan detail', 'detail', pill('PDF', 'data-qr="detail"', 'nf-right')) +
           '<div class="nf-scroll" data-detail></div></section>' +
       '</div>' +
       '<div class="nf-arrows"><button type="button" class="nf-arrow" data-arrow="-1" aria-label="Scroll up">▲</button>' +
