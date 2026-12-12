@@ -116,3 +116,8 @@
 .g-var select { font: inherit; border: 0; background: var(--g-btn); color: var(--g-ink); padding: 4px 6px; cursor: pointer; }
 
 .g-sim { display: inline-block; background: #f2b324; color: #1b1b1b; font-weight: 800; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; border-radius: 3px; padding: 2px 7px; margin-right: 6px; vertical-align: 1px; }
+.g-bar .g-pick { font-size: 13px; }
+.g-bar .g-pick select { padding: 5px 6px; }
+.g-term i { color: #8b949e; font-style: normal; }
+.g-term .warn { color: #ffa657; }
+.g-mail p { margin: 6px 0; }

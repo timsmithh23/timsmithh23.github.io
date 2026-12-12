@@ -7,7 +7,7 @@ hide_crumbs: true
 
 # Hi, I'm Tim
 
-<p class="intro">I'm an IT student graduating in Winter 2026. I'm into networking and security, and this is where I write up the labs I build and what I learned.</p>
+<p class="intro">I'm an IT student graduating in 2027. I'm into networking and security, and this is where I write up the labs I build and what I learned.</p>
 
 <p class="actions">
   <a class="btn main" href="{{ site.resume | relative_url }}" target="_blank" rel="noopener">Resume</a>
@@ -19,7 +19,7 @@ hide_crumbs: true
 
 <p class="update"><b>December 2026</b>LoNSeMonSy is done. Avery, Logan and I showed it at CPSC 355 Demo Day on December 2.</p>
 
-<h2 class="h-try">LoNSeMonSy <a class="try-now" href="{{ '/capstone-project/try-it.html' | relative_url }}">&#9654; Try it now</a></h2>
+<h2 class="h-try">LoNSeMonSy <a class="try-now" href="{{ '/capstone-project/try-it.html' | relative_url }}">&#9654; Try it now</a><a class="try-now blog" href="{{ '/capstone-project.html' | relative_url }}">Read the full blog</a></h2>
 
 <div class="lon-head">
   <img class="shield" src="{{ '/assets/images/capstone/lonsemonsy-shield.png' | relative_url }}" alt="" data-no-lightbox="true" width="214" height="181">
@@ -46,7 +46,7 @@ Grafana is the main screen. **The box below is a simulation of our real Grafana,
   <a class="btn" href="{{ site.lonsemonsy_repo }}">Code on GitHub</a>
 </p>
 
-<h2 class="h-try">NotAFluke <a class="try-now" href="{{ '/notafluke/try-it.html' | relative_url }}">&#9654; Try it now</a></h2>
+<h2 class="h-try">NotAFluke <a class="try-now" href="{{ '/notafluke/try-it.html' | relative_url }}">&#9654; Try it now</a><a class="try-now blog" href="{{ '/notafluke.html' | relative_url }}">Read the full blog</a></h2>
 
 <div class="lon-head"><img src="{{ '/assets/images/notafluke/notafluke-logo.png' | relative_url }}" alt="Not A Fluke logo" data-no-lightbox="true" width="512" height="341" style="width: 200px;"></div>
 

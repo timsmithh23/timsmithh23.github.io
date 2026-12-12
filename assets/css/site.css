@@ -243,3 +243,7 @@ html.fs-lock, html.fs-lock body { overflow: hidden; }
 .try-now { font-size: 15px; font-weight: 600; background: var(--blue); color: #fff; text-decoration: none; border-radius: 6px; padding: 6px 14px; }
 .try-now:hover { background: var(--blue-hover); color: #fff; }
 :root[data-theme="dark"] .try-now, :root[data-theme="dark"] .try-now:hover { color: #0f1420; }
+.h-try .try-now.blog { margin-left: -6px; background: transparent; color: var(--blue); border: 1px solid var(--blue); padding: 5px 13px; }
+.h-try .try-now.blog:hover { background: var(--blue); color: #fff; }
+:root[data-theme="dark"] .h-try .try-now.blog { background: transparent; color: var(--blue); }
+:root[data-theme="dark"] .h-try .try-now.blog:hover { background: var(--blue); color: #0f1420; }
