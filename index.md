@@ -20,7 +20,7 @@ hide_crumbs: true
 <div class="update">
   <b>December 2026</b>
   <p>LoNSeMonSy and NotAFluke are both done, and we showed them off at Demo Day. I'm still planning on developing LoNSeMonSy as my side project, but now I get to work on it at my own pace and add the things we didn't have time for during the semester.</p>
-  <p>Here are the posters we made for Demo Day. Click one to see it full size.</p>
+  <p>These are the posters we made for Demo Day.</p>
   <div class="posters">
     <figure><img src="{{ '/assets/media/posters/lonsemonsy-poster.jpg' | relative_url }}" alt="LoNSeMonSy Demo Day poster" width="2400" height="1800" loading="lazy"><figcaption>LoNSeMonSy</figcaption></figure>
     <figure><img src="{{ '/assets/media/posters/notafluke-poster.jpg' | relative_url }}" alt="NotAFluke Demo Day poster" width="2400" height="1800" loading="lazy"><figcaption>NotAFluke</figcaption></figure>
