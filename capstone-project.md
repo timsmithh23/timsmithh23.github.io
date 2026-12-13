@@ -68,6 +68,8 @@ Wazuh is the detection engine. Agents on each computer send their security logs 
 
 Every version is pinned in `setup/PINNED_VERSIONS`, so two customers installed a month apart get the same stack.
 
+## Customer topology
+
 ![A customer's network with LoNSeMonSy]({{ '/assets/images/capstone/customer-topology.jpg' | relative_url }})
 
 ## Install

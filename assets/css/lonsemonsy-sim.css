@@ -19,7 +19,8 @@
 .g-bar .g-gap { margin-left: auto; }
 .g-box { border: 1px solid var(--g-line); border-radius: 8px; overflow: hidden; background: var(--g-bg); }
 .g-label { font-weight: 700; font-size: 13px; padding: 8px 12px; background: var(--g-panel); border-bottom: 1px solid var(--g-line); }
-.g-label small { font-weight: 400; color: var(--g-muted); margin-left: 6px; }
+.g-label { display: flex; align-items: center; gap: 7px; }
+.prose .gsim .g-label img { width: 18px; height: 18px; object-fit: contain; margin: 0; border: 0; border-radius: 0; background: none; }
 .g-cli { border-color: #30363d; background: #0d1117; }
 .g-cli .g-label { background: #161b22; color: #c9d1d9; border-bottom-color: #30363d; }
 .g-cli .g-label small { color: #8b949e; }
