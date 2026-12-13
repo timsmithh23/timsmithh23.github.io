@@ -8,7 +8,11 @@ try_url: /capstone-project/try-it.html
 description: LoNSeMonSy, a local network security monitoring system. How it works, from the install to the alarms.
 ---
 
-<p class="wordmark-plate"><img class="logo-light" src="{{ '/assets/images/capstone/lonsemonsy-wordmark.png' | relative_url }}" alt="LoNSeMonSy: Local Network Security Monitoring System" data-no-lightbox="true" width="395" height="95"><img class="logo-dark" src="{{ '/assets/images/capstone/lonsemonsy-wordmark-dark.png' | relative_url }}" alt="" data-no-lightbox="true" width="395" height="95"></p>
+<div class="lon-head">
+  <img class="shield" src="{{ '/assets/images/capstone/lonsemonsy-shield.png' | relative_url }}" alt="" data-no-lightbox="true" width="214" height="181">
+  <img class="mark logo-light" src="{{ '/assets/images/capstone/lonsemonsy-wordmark.png' | relative_url }}" alt="LoNSeMonSy: Local Network Security Monitoring System" data-no-lightbox="true" width="395" height="95">
+  <img class="mark logo-dark" src="{{ '/assets/images/capstone/lonsemonsy-wordmark-dark.png' | relative_url }}" alt="" data-no-lightbox="true" width="395" height="95">
+</div>
 
 # Capstone Project: LoNSeMonSy
 {: .no_toc }
@@ -24,6 +28,12 @@ LoNSeMonSy (Local Network Security Monitoring System) turns one Ubuntu server in
 * TOC
 {:toc}
 </nav>
+
+## Our poster
+
+This is the poster we made for Demo Day. Click it to see it full size, or [open the PDF]({{ '/assets/media/posters/lonsemonsy-poster.pdf' | relative_url }}).
+
+<figure class="poster"><img src="{{ '/assets/media/posters/lonsemonsy-poster.jpg' | relative_url }}" alt="LoNSeMonSy Demo Day poster" width="2400" height="1800" loading="lazy"></figure>
 
 ## What it does
 
@@ -87,7 +97,7 @@ git clone https://github.com/LoNSeMonSy/Main.git lonsemonsy && cd lonsemonsy && 
 | Step | What it does |
 |---|---|
 | 1. Basics | makes the settings file (`appliance/.env`), installs curl and ufw, adds a 4 GB swap file under 8 GB of memory, finds the network |
-| 2. Questions | keep the IP fixed? business name? where alarm emails go? cloud backups? remote access and the AI? |
+| 2. Questions | asks the setup questions below |
 | 3. Docker | installs Docker with Docker's own installer |
 | 4. Settings | random passwords and keys, the time zone, and the network to scan |
 | 5. Wazuh | installs the Wazuh server with Wazuh's own installer |
@@ -96,6 +106,20 @@ git clone https://github.com/LoNSeMonSy/Main.git lonsemonsy && cd lonsemonsy && 
 | 8. Protect | turns on auto-block, Docker monitoring and Suricata |
 | 9. Backups | nightly backups at 1 AM, plus the first one now |
 | 10. Finish | daily update check, weekly report, the `lsmsy` command, then prints the addresses and passwords and sends a test alarm |
+
+### The setup questions
+
+Setup asks everything up front so you don't have to sit there while it installs. Pressing Enter takes the default answer, and typing `?` at any question shows help for it. A question gets skipped if it doesn't apply or was already answered on an earlier install.
+
+1. **Server address:** if the router hands the server its IP, setup asks if it should keep that IP fixed. The dashboard links break if the address changes.
+2. **Time zone:** only asked if the server is still set to UTC. You can type a name like America/New_York or just "eastern".
+3. **Business name:** shows up on the dashboards and in the alarm emails, like "Acme Dental".
+4. **Alarm emails:** the Gmail account the alarms get sent from, its 16-letter Google app password (setup checks it with Gmail right away), and the address the alarms go to. More on the app password in the [MFA section](#mfa-and-the-google-app-password).
+5. **Backups:** what time the nightly backup runs (1 AM by default), and whether to also send a copy to the cloud.
+6. **Remote access:** turns on Tailscale so you can open the dashboards from anywhere. You sign in right after the last question.
+7. **AI explanations:** turns on the AI. It runs on the server by default, or you can type the IP of another computer running Ollama.
+
+At the end it shows all your answers and asks if they're right before it saves anything.
 
 ### Protect a computer
 
@@ -182,6 +206,18 @@ These are the real pages from our server:
 
 `lsmsy remote` turns on HTTPS access from anywhere with Tailscale. Nothing is opened to the internet: only devices signed in to your Tailscale can connect, and you sign in with a link or QR code. A new device that can reach the dashboards sets off an alarm.
 
+## MFA and the Google app password
+
+We struggled with adding MFA (multi-factor authentication) for a few reasons:
+
+1. We wanted everything to stay local at first.
+2. We wanted it to be free for us since we're broke college students.
+3. If the server ever shut off on us, we would have zero forms of authentication across all the other devices.
+
+So we settled on using a Google app password. LoNSeMonSy sends its alarm emails through a Gmail account, and Gmail won't let a program like ours use the account's normal password. You have to make an app password for it instead, and Google only lets you make one if 2-Step Verification is turned on for that account. That means anyone who sets up alarm emails already has MFA on.
+
+Then when you turn on remote access, setup has you sign in to Tailscale with that same Gmail account (and checks that you did). So when you go to open the dashboards from your phone or laptop, you sign in through Tailscale with Google, and Google asks for the second step.
+
 ## Backups
 
 Backups are encrypted with Restic: the settings, Grafana, NetAlertX, InfluxDB, and Wazuh's settings with the agents' keys. They run every night at 1 AM to the server, and to a Backblaze B2 or Amazon S3 bucket if you give one. It keeps 7 daily, 4 weekly and 6 monthly copies.
@@ -210,5 +246,4 @@ Backups are encrypted with Restic: the settings, Grafana, NetAlertX, InfluxDB, a
 ## More
 
 - [From Pitch to Demo Day]({{ '/capstone-project/pitch.html' | relative_url }}): the pitch from the spring and the slides from Demo Day
-- [Network Topology]({{ '/capstone-project/network-topology.html' | relative_url }}): our lab and what a customer's network looks like
 - [Try it in your browser]({{ '/capstone-project/try-it.html' | relative_url }}): a copy of the dashboard with fake data

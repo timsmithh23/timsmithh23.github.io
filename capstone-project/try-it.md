@@ -9,7 +9,7 @@ description: Try the LoNSeMonSy dashboard in your browser with fake data.
 
 # Try LoNSeMonSy
 
-**This is a simulation of our real Grafana screen, with fake data.**
+This is a simulation of a customer-installed LoNSeMonSy server, with fake data. Pick an attack and run it to see what shows up in the terminal, on the Grafana dashboard, and in the alarm emails.
 
 {% include lonsemonsy-sim.html %}
 

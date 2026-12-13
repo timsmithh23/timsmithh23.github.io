@@ -1,7 +1,6 @@
 <link rel="stylesheet" href="{{ '/assets/css/lonsemonsy-sim.css' | relative_url }}">
 <div class="gsim wide" data-fs-root data-gsim data-gtheme="light">
   <div class="g-bar">
-    <span class="g-title"><span class="g-sim">Simulation</span> LoNSeMonSy <small>with fake data</small></span>
     <label class="g-var g-pick"><span>Attack</span><select data-g-attack aria-label="Pick an attack to simulate">
       <option value="ssh">SSH password guessing</option>
       <option value="portscan">Port scan</option>
@@ -10,16 +9,30 @@
     </select></label>
     <button type="button" class="g-act go" data-g-test>&#9654; Run attack</button>
     <button type="button" class="g-act" data-g-reset>Reset</button>
+    <span class="g-gap"></span>
     <button type="button" class="g-act" data-g-theme>&#x1F319; Dark</button>
     <button type="button" class="g-act" data-fs>&#x26F6; Full screen</button>
   </div>
-  <pre class="g-term" data-g-term aria-live="polite"></pre>
-  <div class="g-body">
-    <div class="g-vars" data-g-vars hidden></div>
-    <div class="g-tabs" data-g-tabs role="tablist"></div>
-    <div class="g-tools">Other tools: <span>Wazuh &#8599;</span> &middot; <span>Devices (NetAlertX) &#8599;</span></div>
-    <div class="g-grid" data-g-page></div>
-  </div>
-  <div class="g-foot">Powered by Grafana</div>
+
+  <section class="g-box g-cli" aria-label="Server terminal">
+    <div class="g-label">Terminal <small>the attack, and what LoNSeMonSy caught</small></div>
+    <pre class="g-term" data-g-term aria-live="polite"></pre>
+  </section>
+
+  <section class="g-box g-graf" aria-label="Grafana dashboard">
+    <div class="g-label">Grafana <small>the dashboard</small></div>
+    <div class="g-body">
+      <div class="g-vars" data-g-vars hidden></div>
+      <div class="g-tabs" data-g-tabs role="tablist"></div>
+      <div class="g-tools">Other tools: <span>Wazuh &#8599;</span> &middot; <span>Devices (NetAlertX) &#8599;</span></div>
+      <div class="g-grid" data-g-page></div>
+    </div>
+    <div class="g-foot">Powered by Grafana</div>
+  </section>
+
+  <section class="g-box g-gmail" aria-label="Gmail inbox">
+    <div class="g-label">Gmail <small>the alarm emails</small></div>
+    <div class="g-inbox" data-g-mail aria-live="polite"></div>
+  </section>
 </div>
 <script src="{{ '/assets/js/lonsemonsy-sim.js' | relative_url }}" defer></script>
