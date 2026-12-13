@@ -109,7 +109,7 @@ git clone https://github.com/LoNSeMonSy/Main.git lonsemonsy && cd lonsemonsy && 
 
 ### The setup questions
 
-Setup asks everything up front so you don't have to sit there while it installs. Pressing Enter takes the default answer, and typing `?` at any question shows help for it. A question gets skipped if it doesn't apply or was already answered on an earlier install.
+Setup asks these before it installs anything:
 
 1. **Server address:** if the router hands the server its IP, setup asks if it should keep that IP fixed. The dashboard links break if the address changes.
 2. **Time zone:** only asked if the server is still set to UTC. You can type a name like America/New_York or just "eastern".
@@ -118,8 +118,6 @@ Setup asks everything up front so you don't have to sit there while it installs.
 5. **Backups:** what time the nightly backup runs (1 AM by default), and whether to also send a copy to the cloud.
 6. **Remote access:** turns on Tailscale so you can open the dashboards from anywhere. You sign in right after the last question.
 7. **AI explanations:** turns on the AI. It runs on the server by default, or you can type the IP of another computer running Ollama.
-
-At the end it shows all your answers and asks if they're right before it saves anything.
 
 ### Protect a computer
 
