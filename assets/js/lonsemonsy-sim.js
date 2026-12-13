@@ -67,6 +67,15 @@
   function hours(n) { var out = []; for (var i = n; i > 0; i--) { var d = ago(i * 60), h = d.getHours(); out.push((h % 12 || 12) + ':00 ' + (h < 12 ? 'am' : 'pm')); } return out; }
   function days(n) { var out = []; for (var i = n - 1; i >= 0; i--) { var d = ago(i * 1440); out.push((d.getMonth() + 1) + '/' + d.getDate()); } return out; }
 
+  var FROM = 'Acme Dental via LoNSeMonSy';
+  function alarmBody(title, mach, sev) {
+    return '<p><b>' + title + '</b> on ' + mach + ' (' + sev + ')</p><p>Open the Alarms page in Grafana for the details. The AI explanation is sent in a separate email.</p>';
+  }
+  function mailBody(A) {
+    return '<p><b>What happened:</b> ' + A.what + '</p><p><b>How serious:</b> ' + A.why + '</p>' +
+      '<p><b>What LoNSeMonSy already did:</b> ' + A.did + '</p><p><b>What to do:</b> ' + A.todo + '</p>';
+  }
+
   function fresh() {
     var r = rng(7);
     var alerts = [
@@ -79,8 +88,16 @@
     ].map(function (a) { return { t: ago(a[0]), alert: a[1], acct: a[2], mach: a[3], ip: a[4], ref: id6(r) }; });
     return {
       alarms: [], ai: [
-        { t: ago(1500), sev: 'Medium', what: 'Someone typed the wrong password for the "frontdesk" account 6 times in a row on the front-desk computer (10.0.0.41). It could be a person who forgot their password, or someone trying to guess it.', todo: 'Ask whoever uses front-desk if it was them. If it wasn\'t, change the frontdesk password to something long that\'s hard to guess.', mach: 'front-desk', ref: id6(r) }
+        { t: ago(1500), sev: 'Medium', what: 'The "frontdesk" account had 6 wrong passwords in a row on the front-desk computer (10.0.0.41).', todo: 'Ask whoever uses front-desk if it was them. If not, change the frontdesk password.', mach: 'front-desk', ref: id6(r) }
       ],
+      mails: [
+        { t: ago(1500), sub: 'AI explained: Multiple Windows logon failures on front-desk (Medium)', body: mailBody({
+          what: 'The "frontdesk" account had 6 wrong passwords in a row on the front-desk computer (10.0.0.41).',
+          why: 'Medium. It could be someone who forgot their password, or someone trying to guess it.',
+          did: 'Saved the alarm and added it to Failed logins on the Audit page.',
+          todo: 'Ask whoever uses front-desk if it was them. If not, change the frontdesk password.' }) },
+        { t: ago(1501), sub: 'Alarm: Multiple Windows logon failures on front-desk (Medium)', body: alarmBody('Multiple Windows logon failures', 'front-desk', 'Medium') }
+      ], open: -1,
       alerts: alerts, total: 1284, attention: 9, brute: 3,
       logins: 37, failed: 14, admin: 112, acct: 2,
       failedRows: [
@@ -109,7 +126,6 @@
           S.alarms.map(function (a) { return { isNew: a.isNew, cells: [fmt(a.t), a.alert, a.n, a.acct, a.ip, '<span class="g-link">' + a.ref + ' ↗</span>'] }; }), 'No alarms right now'));
         h += panel('s12', 'AI explanations', table(['Time', 'Severity', 'What happened', 'What to do', 'Machine', 'Wazuh ID'],
           S.ai.map(function (a) { return { isNew: a.isNew, cells: [fmt(a.t), '<span class="sev-' + a.sev[0].toLowerCase() + '">' + a.sev + '</span>', a.what, a.todo, a.mach, '<span class="g-link">' + a.ref + ' ↗</span>'] }; })));
-        if (S.mail) h += '<div class="g-p s12"><h4>📧 The email that was sent</h4><div class="g-in">' + S.mail + '</div></div>';
         return h;
       },
       overview: function () {
@@ -195,6 +211,29 @@
       }
     };
 
+    var inbox = root.querySelector('[data-g-mail]');
+    function drawMail() {
+      if (!S.mails.length) { inbox.innerHTML = '<div class="g-inbox-empty">No emails yet.</div>'; return; }
+      var h = '';
+      S.mails.forEach(function (m, i) {
+        if (i === S.open) {
+          h += '<div class="g-mail"><button type="button" class="g-close" data-close>&#8592; Back to inbox</button>' +
+            '<div class="sub">' + m.sub + '</div><div class="hd">From: ' + FROM + ' &middot; To: you &middot; ' + fmt(m.t) + '</div>' + m.body + '</div>';
+        } else {
+          h += '<button type="button" class="g-row' + (m.read ? '' : ' unread') + (m.isNew ? ' new' : '') + '" data-mail="' + i + '">' +
+            '<span class="fr">' + FROM + '</span><span class="sb">' + m.sub + '</span><span class="tm">' + fmt(m.t).replace(/:\d\d (am|pm)$/, ' $1') + '</span></button>';
+        }
+        delete m.isNew;
+      });
+      inbox.innerHTML = h;
+    }
+    inbox.addEventListener('click', function (e) {
+      if (e.target.closest('[data-close]')) { S.open = -1; drawMail(); return; }
+      var b = e.target.closest('[data-mail]'); if (!b) return;
+      S.open = +b.getAttribute('data-mail'); S.mails[S.open].read = true; drawMail();
+    });
+    function addMail(m) { S.mails.unshift(m); if (S.open >= 0) S.open++; }
+
     var vars = root.querySelector('[data-g-vars]');
     vars.addEventListener('change', function (e) { S.device = e.target.value; draw(); });
     function draw() {
@@ -231,10 +270,10 @@
         caught: 'Wazuh caught it: TEST ALARM (lsmsy test): SSH brute force, level 10',
         done: ['Blocked 192.0.2.99 for 10 minutes.'],
         title: 'TEST ALARM (lsmsy test): SSH brute force', mach: 'lonsemonsy-server', sev: 'Low',
-        what: 'This was a test. A made-up computer at 192.0.2.99 tried to log in to lonsemonsy-server over SSH (remote login) 8 times in a row with the wrong password. That is what it looks like when someone tries to guess a password.',
-        why: 'Low, because it was only a test. A real one would be High: guessing passwords is one of the most common ways people break in.',
-        did: 'Blocked 192.0.2.99 for 10 minutes, so it can\'t keep guessing.',
-        todo: 'Nothing, this was a test. If you see this without running a test, check the Audit page to make sure none of the logins worked, and use a long password on the server.',
+        what: 'Test alarm. A fake address, 192.0.2.99, failed to log in to lonsemonsy-server over SSH 8 times in 2 minutes.',
+        why: 'Low, since it was a test. A real one would be High.',
+        did: 'Blocked 192.0.2.99 for 10 minutes.',
+        todo: 'Nothing. If you didn\'t run a test, check the Audit page to make sure none of the logins worked.',
         apply: function (now, ref, r) {
           S.alarms.unshift({ t: now, alert: 'Attacker IP blocked: 192.0.2.99 (10 minutes)', n: 1, acct: '', ip: '192.0.2.99', ref: id6(r), isNew: true });
           S.alarms.unshift({ t: now, alert: this.title, n: 8, acct: 'tim', ip: '192.0.2.99', ref: ref, isNew: true });
@@ -251,10 +290,10 @@
         caught: 'Suricata caught it: possible port scan from 10.0.0.66',
         done: ['Not blocked. A scan alone isn\'t an attack, so a person should check who did it.'],
         title: 'Port scan from 10.0.0.66', mach: 'lonsemonsy-server', sev: 'Medium',
-        what: 'A device at 10.0.0.66 checked 1,000 ports on lonsemonsy-server in a few seconds. Ports are like doors into a computer, so this is someone checking which doors are open. It\'s called a port scan, and it\'s often the first step before an attack.',
-        why: 'Medium. Nothing got in, but someone is looking around. It can also be harmless, like an IT person or a security tool.',
-        did: 'Saved the alarm and emailed you. Scans are not blocked on their own.',
-        todo: 'Look up 10.0.0.66 on the Devices page to see what it is. If nobody on your team was running a scan, unplug that device or remove it from the Wi-Fi, then change the Wi-Fi password.',
+        what: '10.0.0.66 checked 1,000 ports on lonsemonsy-server in a few seconds. That\'s a port scan, and it\'s often done before an attack.',
+        why: 'Medium. Nothing got in, but it could be someone looking for a way in. It can also be harmless, like an IT person running a scan.',
+        did: 'Saved the alarm and emailed you. Port scans aren\'t blocked automatically.',
+        todo: 'Look up 10.0.0.66 on the Devices page. If nobody on your team ran a scan, take that device off the network and change the Wi-Fi password.',
         apply: function (now, ref) {
           S.alarms.unshift({ t: now, alert: 'Port scan detected (Suricata): 1,000 ports checked', n: 1, acct: '', ip: '10.0.0.66', ref: ref, isNew: true });
           S.alerts.unshift({ t: now, alert: 'Port scan detected (Suricata)', acct: '', mach: 'lonsemonsy-server', ip: '10.0.0.66', isNew: true });
@@ -267,10 +306,10 @@
         caught: 'NetAlertX caught it: new device at 10.0.0.88 (maker unknown)',
         done: [],
         title: 'New device on the network: 10.0.0.88', mach: 'office network', sev: 'Medium',
-        what: 'A device LoNSeMonSy has never seen before joined your network at 10.0.0.88. Its maker is hidden, which usually means a phone or laptop with a random (private) Wi-Fi address. It could be a new work phone, a guest, or someone who shouldn\'t be on your network.',
-        why: 'Medium. A new device isn\'t bad by itself, but a device nobody knows about can be used to watch or attack the rest of the network.',
+        what: 'A new device joined the network at 10.0.0.88. Its maker is hidden, which usually means a phone or laptop using a private Wi-Fi address.',
+        why: 'Medium. A new device isn\'t a problem by itself, but one nobody recognizes shouldn\'t be on the network.',
         did: 'Added it to the Devices page and emailed you.',
-        todo: 'Ask if anyone got a new phone or laptop or had a guest today. If nobody knows whose it is, change the Wi-Fi password so it gets kicked off.',
+        todo: 'Check if anyone got a new phone or laptop or had a guest today. If nobody knows whose it is, change the Wi-Fi password.',
         apply: function (now, ref) {
           S.newDevs.unshift({ t: now, ip: '10.0.0.88', name: '(name not found)', vendor: '(Unknown: locally administered)', isNew: true });
           S.alarms.unshift({ t: now, alert: this.title, n: 1, acct: '', ip: '10.0.0.88', ref: ref, isNew: true });
@@ -284,10 +323,10 @@
         caught: 'Wazuh agent on front-desk caught it: multiple Windows logon failures, level 10',
         done: [],
         title: 'Multiple Windows logon failures', mach: 'front-desk', sev: 'Medium',
-        what: 'Someone typed the wrong password for the "frontdesk" account 6 times in a row on the front-desk computer. It could be a person who forgot their password, or someone sitting at that computer trying to guess it.',
-        why: 'Medium. If it\'s a guess and it works, they get into that computer and whatever it can reach.',
+        what: 'The "frontdesk" account had 6 wrong passwords in a row on the front-desk computer.',
+        why: 'Medium. It could be someone who forgot their password, or someone trying to guess it.',
         did: 'Saved the alarm, added it to Failed logins on the Audit page, and emailed you.',
-        todo: 'Ask whoever uses front-desk if it was them. If it wasn\'t, change the frontdesk password now to something long that\'s hard to guess, and lock the computer when nobody is at the desk.',
+        todo: 'Ask whoever uses front-desk if it was them. If not, change the frontdesk password.',
         apply: function (now, ref) {
           S.alarms.unshift({ t: now, alert: this.title, n: 6, acct: 'frontdesk', ip: '10.0.0.41', ref: ref, isNew: true });
           S.alerts.unshift({ t: now, alert: 'Multiple Windows logon failures.', acct: 'frontdesk', mach: 'front-desk', ip: '10.0.0.41', isNew: true });
@@ -303,7 +342,7 @@
       var A = ATTACKS[key] || ATTACKS.ssh;
       autoDone = true; btn.disabled = true; pick.disabled = true; S.running = true; page = 'alarms'; draw();
       term.innerHTML = '';
-      if (auto) print('<i># Demo: an attack runs on its own so you can see what happens. Pick another one above and press Run attack.</i>');
+      if (auto) print('<i># Demo: this one runs on its own. Pick another attack above and press Run attack.</i>');
       A.intro.forEach(print);
       var c = A.count, i = 0;
       print(c[0] + '<span data-n>0</span> of ' + c[1].toLocaleString());
@@ -316,21 +355,19 @@
           var r = rng(Date.now() % 2147483646 + 1), now = new Date();
           S.pendingRef = id6(r);
           A.apply(now, S.pendingRef, r);
-          draw();
+          addMail({ t: now, sub: 'Alarm: ' + A.title + ' on ' + A.mach + ' (' + A.sev + ')', body: alarmBody(A.title, A.mach, A.sev), isNew: true });
+          draw(); drawMail();
           A.done.forEach(print);
-          print('Alarm sent. Check the Alarms page and your email. The AI explanation shows up in a few seconds.');
+          print('Alarm emailed. The AI explanation follows in a few seconds.');
         });
         later(4200, function () {
           var now = new Date();
           S.ai.unshift({ t: now, sev: A.sev, what: A.what, todo: A.todo, mach: A.mach, ref: S.pendingRef, isNew: true });
-          S.mail = '<div class="g-mail"><div class="hd">From: LoNSeMonSy &middot; To: you &middot; ' + fmt(now) + '</div>' +
-            '<div class="sub">AI explained: ' + A.title + ' on ' + A.mach + ' (' + A.sev + ')</div>' +
-            '<p><b>What happened:</b> ' + A.what + '</p>' +
-            '<p><b>How serious:</b> ' + A.why + '</p>' +
-            '<p><b>What LoNSeMonSy already did:</b> ' + A.did + '</p>' +
-            '<p><b>What to do:</b> ' + A.todo + '</p></div>';
+          addMail({ t: now, sub: 'AI explained: ' + A.title + ' on ' + A.mach + ' (' + A.sev + ')', body: mailBody(A), read: true });
+          S.open = 0;
           S.running = false; btn.disabled = false; pick.disabled = false;
           if (page === 'alarms') draw();
+          drawMail();
           print('AI explanation saved and emailed.');
         });
       })();
@@ -356,7 +393,7 @@
     root.querySelector('[data-g-reset]').addEventListener('click', function () {
       timers.forEach(clearTimeout); timers = [];
       S = fresh(); term.innerHTML = ''; page = 'alarms';
-      btn.disabled = false; pick.disabled = false; draw();
+      btn.disabled = false; pick.disabled = false; draw(); drawMail();
     });
 
     var tbtn = root.querySelector('[data-g-theme]');
@@ -368,7 +405,7 @@
       try { localStorage.setItem('gsim-theme', t); } catch (e) {}
     });
 
-    draw();
+    draw(); drawMail();
   }
 
   function ready(fn) { if (document.readyState !== 'loading') fn(); else document.addEventListener('DOMContentLoaded', fn); }

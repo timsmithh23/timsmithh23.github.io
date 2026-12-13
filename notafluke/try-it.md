@@ -4,12 +4,12 @@ layout: default
 parent: NotAFluke
 grand_parent: Capstone Projects
 nav_order: 1
-description: Try NotAFluke in your browser. The results are made up.
+description: Try NotAFluke in your browser.
 ---
 
 # Try NotAFluke
 
-This works like the real app, but the results are made up.
+To be honest, I had Claude Code port this over to my site. But everything works like the actual product, so feel free to test away.
 
 {% include notafluke-sim.html %}
 

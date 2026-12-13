@@ -5,24 +5,30 @@
   --g-green: #6ab35b; --g-orange: #f57f17; --g-red: #e0495a; --g-yellow: #e0b400; --g-purple: #8f3bb8;
   --g-track: #eceef1;
   font-family: Inter, "Helvetica Neue", Arial, sans-serif; font-size: 13px; line-height: 1.4;
-  color: var(--g-ink); background: var(--g-bg); border: 1px solid var(--g-line); border-radius: 8px;
-  overflow: hidden; margin: 8px 0 20px;
+  color: var(--g-ink); margin: 8px 0 20px;
+  display: flex; flex-direction: column; gap: 14px;
 }
+.gsim.is-fs { background: var(--g-bg); padding: 14px; }
 .gsim[data-gtheme="dark"] {
   --g-bg: #111217; --g-panel: #181b1f; --g-line: #2a2d33; --g-ink: #d8d9da; --g-muted: #8e939c;
   --g-btn: #22252b; --g-btn-line: #3a3e46; --g-blue: #3d71d9; --g-link: #6e9fff; --g-track: #2a2d33;
 }
 .gsim *, .gsim *::before, .gsim *::after { box-sizing: border-box; }
 
-.g-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px 12px; border-bottom: 1px solid var(--g-line); background: var(--g-panel); }
-.g-bar .g-title { font-weight: 600; margin-right: auto; font-size: 13px; }
-.g-bar .g-title small { font-weight: 400; color: var(--g-muted); }
+.g-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px 12px; border: 1px solid var(--g-line); border-radius: 8px; background: var(--g-panel); }
+.g-bar .g-gap { margin-left: auto; }
+.g-box { border: 1px solid var(--g-line); border-radius: 8px; overflow: hidden; background: var(--g-bg); }
+.g-label { font-weight: 700; font-size: 13px; padding: 8px 12px; background: var(--g-panel); border-bottom: 1px solid var(--g-line); }
+.g-label small { font-weight: 400; color: var(--g-muted); margin-left: 6px; }
+.g-cli { border-color: #30363d; background: #0d1117; }
+.g-cli .g-label { background: #161b22; color: #c9d1d9; border-bottom-color: #30363d; }
+.g-cli .g-label small { color: #8b949e; }
 .g-act { font: inherit; font-weight: 600; border: 1px solid var(--g-btn-line); background: var(--g-btn); color: var(--g-ink); border-radius: 4px; padding: 6px 12px; cursor: pointer; }
 .g-act:hover { border-color: var(--g-muted); }
 .g-act.go { background: var(--g-blue); border-color: var(--g-blue); color: #fff; }
 .g-act:disabled { opacity: .55; cursor: default; }
-.g-term { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; background: #0d1117; color: #c9d1d9; padding: 8px 12px; margin: 0; white-space: pre-wrap; min-height: 0; border-bottom: 1px solid var(--g-line); }
-.g-term:empty { display: none; }
+.g-term { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; background: #0d1117; color: #c9d1d9; padding: 10px 12px; margin: 0; white-space: pre-wrap; min-height: 84px; }
+.g-term:empty::before { content: "Pick an attack above and press Run attack."; color: #8b949e; }
 .g-term b { color: #7ee787; font-weight: 400; }
 
 .g-body { padding: 12px; }
@@ -88,10 +94,19 @@
 .g-prog { height: 22px; background: var(--g-track); border-radius: 3px; overflow: hidden; margin: 10px 0 6px; }
 .g-prog div { height: 100%; width: 0; background: var(--g-blue); transition: width .25s linear; }
 
-.g-mail { margin: 10px 0 0; border: 1px solid var(--g-line); border-radius: 4px; background: var(--g-panel); padding: 12px 14px; }
-.g-mail .hd { color: var(--g-muted); font-size: 12px; margin-bottom: 6px; }
-.g-mail .sub { font-weight: 600; margin-bottom: 8px; }
-.g-mail p { margin: 4px 0; }
+.g-inbox { background: var(--g-panel); min-height: 84px; }
+.g-inbox-empty { color: var(--g-muted); padding: 30px 12px; text-align: center; }
+.g-row { display: grid; grid-template-columns: 150px 1fr auto; gap: 12px; align-items: baseline; width: 100%; font: inherit; text-align: left; color: var(--g-ink); background: none; border: 0; border-bottom: 1px solid var(--g-line); padding: 9px 14px; cursor: pointer; }
+.g-row:hover { background: var(--g-bg); }
+.g-row.unread { font-weight: 700; }
+.g-row .fr, .g-row .sb { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.g-row .tm { color: var(--g-muted); font-size: 12px; font-weight: 400; }
+.g-row.new { animation: g-flash 1.6s ease-out; }
+.g-mail { padding: 14px 18px 16px; border-bottom: 1px solid var(--g-line); }
+.g-mail .sub { font-size: 17px; font-weight: 600; margin-bottom: 6px; }
+.g-mail .hd { color: var(--g-muted); font-size: 12px; margin-bottom: 10px; }
+.g-mail p { margin: 6px 0; }
+.g-mail .g-close { font: inherit; font-size: 12px; color: var(--g-link); background: none; border: 0; padding: 0; margin-bottom: 8px; cursor: pointer; }
 .g-foot { text-align: right; color: var(--g-muted); font-size: 12px; padding: 6px 12px 10px; }
 
 @media (max-width: 760px) {
@@ -100,14 +115,15 @@
   .g-stat { font-size: 34px; min-height: 76px; }
   .g-banner { font-size: 30px; }
   .g-ver { font-size: 38px; }
-  .g-bar .g-title { width: 100%; }
+  .g-row { grid-template-columns: 1fr auto; }
+  .g-row .fr { display: none; }
 }
 
 /* undo the site's own table, paragraph and pre styles inside the copy */
 .prose .gsim table.g-t { display: table; width: 100%; margin: 0; font-size: 13px; }
 .prose .gsim .g-t th, .prose .gsim .g-t td { border: 0; border-bottom: 1px solid var(--g-line); background: none; padding: 7px 8px; }
 .prose .gsim p { margin: 0 0 8px; font-size: 13px; }
-.prose .gsim pre.g-term { margin: 0; border: 0; border-radius: 0; font-size: 12px; max-height: 150px; overflow-y: auto; }
+.prose .gsim pre.g-term { margin: 0; border: 0; border-radius: 0; font-size: 12px; max-height: 200px; overflow-y: auto; }
 @media (max-width: 760px) { .prose .gsim table.g-t { min-width: 560px; } }
 
 .g-vars { margin: 0 0 8px; }
@@ -115,9 +131,7 @@
 .g-var span { padding: 5px 9px; border-right: 1px solid var(--g-btn-line); color: var(--g-ink); font-weight: 500; background: var(--g-bg); }
 .g-var select { font: inherit; border: 0; background: var(--g-btn); color: var(--g-ink); padding: 4px 6px; cursor: pointer; }
 
-.g-sim { display: inline-block; background: #f2b324; color: #1b1b1b; font-weight: 800; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; border-radius: 3px; padding: 2px 7px; margin-right: 6px; vertical-align: 1px; }
 .g-bar .g-pick { font-size: 13px; }
 .g-bar .g-pick select { padding: 5px 6px; }
 .g-term i { color: #8b949e; font-style: normal; }
 .g-term .warn { color: #ffa657; }
-.g-mail p { margin: 6px 0; }

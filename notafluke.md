@@ -25,6 +25,12 @@ NotAFluke is a network tester on a Raspberry Pi with a touch screen. It does the
 {:toc}
 </nav>
 
+## Our poster
+
+This is the poster we made for Demo Day. Click it to see it full size, or [open the PDF]({{ '/assets/media/posters/notafluke-poster.pdf' | relative_url }}).
+
+<figure class="poster"><img src="{{ '/assets/media/posters/notafluke-poster.jpg' | relative_url }}" alt="NotAFluke Demo Day poster" width="2400" height="1800" loading="lazy"></figure>
+
 ## What it checks
 
 - **Switch:** name, port, VLAN, voice VLAN and PoE, from CDP or LLDP
