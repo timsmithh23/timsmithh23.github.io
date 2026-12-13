@@ -12,7 +12,7 @@ I did two capstones. LoNSeMonSy is security monitoring for small networks, built
 
 ## The posters
 
-These are the posters we made for Demo Day. Click one to see it full size.
+These are the posters we made for Demo Day.
 
 <div class="posters">
   <figure><img src="{{ '/assets/media/posters/lonsemonsy-poster.jpg' | relative_url }}" alt="LoNSeMonSy Demo Day poster" width="2400" height="1800" loading="lazy"><figcaption><a href="{{ '/capstone-project.html' | relative_url }}">LoNSeMonSy</a></figcaption></figure>

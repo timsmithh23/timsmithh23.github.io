@@ -31,7 +31,7 @@ LoNSeMonSy (Local Network Security Monitoring System) turns one Ubuntu server in
 
 ## Our poster
 
-This is the poster we made for Demo Day. Click it to see it full size, or [open the PDF]({{ '/assets/media/posters/lonsemonsy-poster.pdf' | relative_url }}).
+This is the poster we made for Demo Day.
 
 <figure class="poster"><img src="{{ '/assets/media/posters/lonsemonsy-poster.jpg' | relative_url }}" alt="LoNSeMonSy Demo Day poster" width="2400" height="1800" loading="lazy"></figure>
 
